@@ -144,6 +144,11 @@ Select either the portable Python sender or the compiled native WinSock engine.
 Native mode is intended for maximum-rate throughput testing. Both modes update
 the same route diagram, counters, chart, event stream, and downloadable log.
 
+If Wireshark is installed, enable the packet inspector to sample and decode
+outbound Ethernet, IPv4, UDP, RouteScope header, and payload fields directly in
+the webpage. Capture is limited to 16 frames and is excluded from the transmit
+timer. See dashboard/README.md for adapter selection and Npcap details.
+
 ## Host tests
 
 ```powershell

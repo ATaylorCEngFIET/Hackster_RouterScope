@@ -31,6 +31,20 @@ Route 3 discards its payload after validation but still returns an acknowledgeme
 
 Round-robin traffic exercises all four destinations: PL BRAM, LPDDR5X/XRAM, software CRC, and drop counter. You can also lock traffic to one route.
 
+## Wireshark packet inspector
+
+When Wireshark is installed, the launcher automatically finds C:\Program Files\Wireshark\tshark.exe. Enable **Wireshark packet inspector** in the traffic controls and leave the adapter on **Auto-detect board link**. For the default setup, RouteScope maps the 192.168.10.10 target through host address 192.168.10.1 to **Ethernet 2**.
+
+Each run captures a bounded sample of at most 16 matching outbound UDP frames. The webpage shows:
+
+- Ethernet source/destination MAC and EtherType
+- IPv4 addresses, length, TTL, and protocol
+- UDP ports, length, and checksum status
+- The decoded 32-byte RouteScope header: magic, sequence, route, flags, payload length, host timestamp, and board cycles
+- Application payload and hexadecimal previews
+
+The capture is started before the sender timer and stopped after the measured transmit burst, so capture startup/flush time is excluded from the reported throughput. The 16-frame limit prevents tshark from becoming a sustained 1 Gb/s performance bottleneck. If automatic adapter selection is not possible, select the Wireshark interface explicitly. Npcap must permit captures for the current Windows user.
+
 ## Results and logs
 
 The dashboard shows offered payload throughput in Mbit/s, packet rate, elapsed time, packets sent, per-route activity, and a live timeline. Each run writes newline-delimited JSON events under `dashboard\logs`. **Export JSONL** downloads the active session log.

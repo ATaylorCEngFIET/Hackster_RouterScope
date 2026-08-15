@@ -100,6 +100,52 @@ class DashboardPerformanceTests(unittest.TestCase):
         self.assertEqual(event["acked"], 0)
 
 
+class WiresharkPacketDecoderTests(unittest.TestCase):
+    def test_tshark_fields_decode_routescope_header_and_layers(self) -> None:
+        header = BRIDGE.PacketHeader(
+            sequence=42,
+            route=2,
+            flags=BRIDGE.FLAG_ECHO,
+            payload_bytes=16,
+            host_tx_ns=1_725_000_000_123_456_789,
+        )
+        datagram = header.pack() + BRIDGE.make_payload(42, 16)
+        values = [
+            "19",
+            "1725000000.125",
+            "90",
+            "00:11:22:33:44:55",
+            "66:77:88:99:aa:bb",
+            "0x0800",
+            "192.168.10.1",
+            "192.168.10.10",
+            "76",
+            "128",
+            "49152",
+            "5001",
+            "56",
+            "1",
+            datagram.hex(),
+        ]
+        line = "\t".join(f'"{value}"' for value in values)
+
+        packet = BRIDGE.DemoController._decode_tshark_line(
+            line, "192.168.10.10"
+        )
+
+        self.assertIsNotNone(packet)
+        assert packet is not None
+        self.assertEqual(packet["direction"], "TX")
+        self.assertEqual(packet["wireBytes"], 90)
+        self.assertEqual(packet["udp"]["destinationPort"], 5001)
+        self.assertEqual(packet["udp"]["checksum"], "Good")
+        self.assertEqual(packet["routeScope"]["sequence"], 42)
+        self.assertEqual(packet["routeScope"]["route"], 2)
+        self.assertEqual(packet["routeScope"]["flagNames"], ["ECHO"])
+        self.assertEqual(packet["routeScope"]["hostTxNs"], "1725000000123456789")
+        self.assertEqual(packet["payloadHex"], "2a 00 00 00 " * 3 + "2a 00 00 00")
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -6,10 +6,14 @@ from __future__ import annotations
 import argparse
 from collections import deque
 from copy import deepcopy
+import csv
 from datetime import datetime, timezone
+import ipaddress
 import json
 import math
 from pathlib import Path
+import re
+import shutil
 import socket
 import statistics
 import subprocess
@@ -45,6 +49,45 @@ ROUTE_DESCRIPTIONS = {
     3: "Drop counter",
 }
 
+TSHARK_FIELDS = (
+    "frame.number",
+    "frame.time_epoch",
+    "frame.len",
+    "eth.src",
+    "eth.dst",
+    "eth.type",
+    "ip.src",
+    "ip.dst",
+    "ip.len",
+    "ip.ttl",
+    "udp.srcport",
+    "udp.dstport",
+    "udp.length",
+    "udp.checksum.status",
+    "udp.payload",
+)
+
+
+def find_tshark(explicit: Path | None = None) -> Path | None:
+    """Return the installed Wireshark CLI without requiring it on PATH."""
+    candidates: list[Path] = []
+    if explicit is not None:
+        candidates.append(explicit.expanduser())
+    discovered = shutil.which("tshark")
+    if discovered:
+        candidates.append(Path(discovered))
+    candidates.extend(
+        (
+            Path(r"C:\Program Files\Wireshark\tshark.exe"),
+            Path(r"C:\Program Files (x86)\Wireshark\tshark.exe"),
+        )
+    )
+    return next((path.resolve() for path in candidates if path.is_file()), None)
+
+
+def hex_preview(value: bytes, limit: int = 96) -> str:
+    return " ".join(f"{byte:02x}" for byte in value[:limit])
+
 
 def utc_timestamp() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -59,13 +102,22 @@ def finite_float(value: Any, fallback: float = 0.0) -> float:
 
 
 class DemoController:
-    def __init__(self, native_exe: Path) -> None:
+    def __init__(
+        self, native_exe: Path, tshark_exe: Path | None = None
+    ) -> None:
         self.native_exe = native_exe.resolve()
+        self.tshark_exe = find_tshark(tshark_exe)
         self._lock = threading.RLock()
         self._stop_event = threading.Event()
         self._worker: threading.Thread | None = None
         self._process: subprocess.Popen[str] | None = None
+        self._capture_process: subprocess.Popen[str] | None = None
+        self._capture_thread: threading.Thread | None = None
+        self._capture_stderr_thread: threading.Thread | None = None
+        self._capture_stop_event = threading.Event()
+        self._capture_ready_event = threading.Event()
         self._log_file = None
+        self._capture_interfaces = self._discover_capture_interfaces()
         self._state = self._initial_state()
 
     def _initial_state(self) -> dict[str, Any]:
@@ -80,6 +132,19 @@ class DemoController:
                 "count": 10000,
                 "rateMbps": 0,
                 "echo": True,
+                "captureEnabled": bool(self.tshark_exe),
+                "captureInterface": "auto",
+            },
+            "capture": {
+                "available": bool(self.tshark_exe and self._capture_interfaces),
+                "enabled": bool(self.tshark_exe),
+                "status": "idle" if self.tshark_exe else "unavailable",
+                "interface": None,
+                "interfaces": deepcopy(self._capture_interfaces),
+                "captured": 0,
+                "packets": [],
+                "error": None,
+                "sampleLimit": 16,
             },
             "elapsedSeconds": 0.0,
             "totals": {
@@ -123,6 +188,13 @@ class DemoController:
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
             self._state["nativeAvailable"] = self.native_exe.is_file()
+            capture = self._state["capture"]
+            capture["available"] = bool(
+                self.tshark_exe
+                and self.tshark_exe.is_file()
+                and self._capture_interfaces
+            )
+            capture["interfaces"] = deepcopy(self._capture_interfaces)
             return deepcopy(self._state)
 
     def _append_log(
@@ -141,8 +213,473 @@ class DemoController:
             self._log_file.write(json.dumps(event, separators=(",", ":")) + "\n")
             self._log_file.flush()
 
+    def _discover_capture_interfaces(self) -> list[dict[str, str]]:
+        if self.tshark_exe is None:
+            return []
+        try:
+            result = subprocess.run(
+                [str(self.tshark_exe), "-D"],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=6.0,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except (OSError, subprocess.SubprocessError):
+            return []
+
+        interfaces: list[dict[str, str]] = []
+        for line in result.stdout.splitlines():
+            match = re.match(r"^\s*(\d+)\.\s+(.+?)\s*$", line)
+            if not match:
+                continue
+            interface_id, remainder = match.groups()
+            name = remainder
+            description = ""
+            if remainder.endswith(")") and " (" in remainder:
+                name, description = remainder.rsplit(" (", 1)
+                description = description[:-1]
+            interfaces.append(
+                {
+                    "id": interface_id,
+                    "name": name.strip(),
+                    "label": (description or name).strip(),
+                }
+            )
+        return interfaces
+
     @staticmethod
-    def _validate(payload: dict[str, Any]) -> dict[str, Any]:
+    def _local_address_for(address: str, port: int) -> str | None:
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+                probe.connect((address, port))
+                return str(probe.getsockname()[0])
+        except OSError:
+            return None
+
+    @staticmethod
+    def _windows_interface_alias(address: str) -> str | None:
+        powershell = shutil.which("powershell.exe") or shutil.which("powershell")
+        if not powershell:
+            return None
+        command = (
+            "Get-NetIPAddress -AddressFamily IPv4 -IPAddress '"
+            + address
+            + "' -ErrorAction SilentlyContinue | "
+            "Select-Object -First 1 -ExpandProperty InterfaceAlias"
+        )
+        try:
+            result = subprocess.run(
+                [powershell, "-NoProfile", "-NonInteractive", "-Command", command],
+                check=False,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=4.0,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return result.stdout.strip() or None
+
+    @staticmethod
+    def _windows_interface_alias_for_target(address: str) -> str | None:
+        powershell = shutil.which("powershell.exe") or shutil.which("powershell")
+        if not powershell:
+            return None
+        command = (
+            "Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | "
+            "ForEach-Object { '{0}|{1}|{2}' -f "
+            "$_.InterfaceAlias, $_.IPAddress, $_.PrefixLength }"
+        )
+        try:
+            result = subprocess.run(
+                [powershell, "-NoProfile", "-NonInteractive", "-Command", command],
+                check=False,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=4.0,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            target = ipaddress.ip_address(address)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return None
+
+        matches: list[tuple[int, str]] = []
+        for line in result.stdout.splitlines():
+            try:
+                alias, local_address, prefix_text = line.strip().split("|", 2)
+                prefix = int(prefix_text)
+                network = ipaddress.ip_network(
+                    f"{local_address}/{prefix}", strict=False
+                )
+            except (ValueError, TypeError):
+                continue
+            if target in network and not target.is_loopback:
+                matches.append((prefix, alias))
+        return max(matches, default=(0, None), key=lambda item: item[0])[1]
+    def _resolve_capture_interface(
+        self, selected: str, address: str, port: int
+    ) -> dict[str, str] | None:
+        if selected != "auto":
+            return next(
+                (
+                    item
+                    for item in self._capture_interfaces
+                    if item["id"] == selected
+                ),
+                None,
+            )
+
+        alias = self._windows_interface_alias_for_target(address)
+        if not alias:
+            local_address = self._local_address_for(address, port)
+            if not local_address:
+                return None
+            alias = self._windows_interface_alias(local_address)
+        if not alias:
+            return None
+        alias_folded = alias.casefold()
+        return next(
+            (
+                item
+                for item in self._capture_interfaces
+                if item["label"].casefold() == alias_folded
+                or item["name"].casefold() == alias_folded
+                or alias_folded in item["label"].casefold()
+            ),
+            None,
+        )
+
+    def _capture_command(
+        self, interface: dict[str, str], config: dict[str, Any]
+    ) -> list[str]:
+        assert self.tshark_exe is not None
+        command = [
+            str(self.tshark_exe),
+            "-n",
+            "-l",
+            "-i",
+            interface["id"],
+            "-B",
+            "4",
+            "-s",
+            "1600",
+            "-f",
+            f"udp dst port {config['port']} and dst host {config['address']}",
+            "-Y",
+            f"udp.dstport == {config['port']} && ip.dst == {config['address']}",
+            "-c",
+            "16",
+            "-T",
+            "fields",
+            "-E",
+            "separator=/t",
+            "-E",
+            "quote=d",
+            "-E",
+            "occurrence=f",
+        ]
+        for field in TSHARK_FIELDS:
+            command.extend(("-e", field))
+        return command
+
+    def _start_capture(self, config: dict[str, Any]) -> None:
+        capture = self._state["capture"]
+        capture.update(
+            {
+                "enabled": True,
+                "status": "starting",
+                "interface": None,
+                "captured": 0,
+                "packets": [],
+                "error": None,
+            }
+        )
+        if self.tshark_exe is None or not self._capture_interfaces:
+            capture["status"] = "unavailable"
+            capture["error"] = "Wireshark/tshark or its capture interfaces were not found."
+            self._append_log("warn", capture["error"])
+            return
+
+        interface = self._resolve_capture_interface(
+            config["captureInterface"], config["address"], config["port"]
+        )
+        if interface is None:
+            capture["status"] = "error"
+            capture["error"] = (
+                "Could not map the target route to a Wireshark interface; "
+                "select the adapter explicitly."
+            )
+            self._append_log("warn", capture["error"])
+            return
+
+        self._capture_stop_event = threading.Event()
+        self._capture_ready_event = threading.Event()
+        command = self._capture_command(interface, config)
+        try:
+            process = subprocess.Popen(
+                command,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                bufsize=1,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except OSError as exc:
+            capture["status"] = "error"
+            capture["error"] = f"Could not start tshark: {exc}"
+            self._append_log("warn", capture["error"])
+            return
+
+        self._capture_process = process
+        capture["interface"] = deepcopy(interface)
+        capture["status"] = "capturing"
+        self._capture_thread = threading.Thread(
+            target=self._capture_stdout,
+            args=(process, config["address"]),
+            name="routescope-tshark-output",
+            daemon=True,
+        )
+        self._capture_stderr_thread = threading.Thread(
+            target=self._capture_stderr,
+            args=(process,),
+            name="routescope-tshark-status",
+            daemon=True,
+        )
+        self._capture_thread.start()
+        self._capture_stderr_thread.start()
+        self._capture_ready_event.wait(timeout=1.2)
+        if process.poll() is not None and capture["captured"] == 0:
+            capture["status"] = "error"
+            capture["error"] = capture["error"] or (
+                "tshark exited before capture began. Check Npcap permissions."
+            )
+            self._append_log("warn", capture["error"])
+            return
+        # "Capturing on" can precede completion of Npcap filter activation.
+        # This delay is outside the sender timer and protects very short bursts.
+        time.sleep(0.18)
+        self._append_log(
+            "info",
+            (
+                f"Wireshark inspector sampling up to 16 packets on "
+                f"{interface['label']}."
+            ),
+        )
+
+    def _capture_stderr(self, process: subprocess.Popen[str]) -> None:
+        if process.stderr is None:
+            return
+        for raw_line in process.stderr:
+            message = raw_line.strip()
+            if not message:
+                continue
+            if message.lower().startswith("capturing on"):
+                self._capture_ready_event.set()
+                continue
+            lowered = message.casefold()
+            if any(
+                token in lowered
+                for token in (
+                    "permission",
+                    "couldn't",
+                    "cannot",
+                    "no interface",
+                    "error",
+                    "failed",
+                )
+            ):
+                self._capture_ready_event.set()
+                with self._lock:
+                    capture = self._state["capture"]
+                    capture["error"] = message[:300]
+                    if capture["captured"] == 0:
+                        capture["status"] = "error"
+
+    def _capture_stdout(
+        self, process: subprocess.Popen[str], target_address: str
+    ) -> None:
+        if process.stdout is None:
+            return
+        for raw_line in process.stdout:
+            if self._capture_stop_event.is_set():
+                break
+            packet = self._decode_tshark_line(raw_line.rstrip("\r\n"), target_address)
+            if packet is None:
+                continue
+            with self._lock:
+                capture = self._state["capture"]
+                capture["captured"] += 1
+                capture["packets"].append(packet)
+                capture["packets"] = capture["packets"][-16:]
+
+        return_code = process.wait()
+        with self._lock:
+            if self._capture_process is process:
+                self._capture_process = None
+            capture = self._state["capture"]
+            if capture["status"] in {"starting", "capturing"}:
+                if return_code == 0 or self._capture_stop_event.is_set():
+                    capture["status"] = (
+                        "complete" if capture["captured"] else "idle"
+                    )
+                else:
+                    capture["status"] = "error"
+                    capture["error"] = capture["error"] or (
+                        f"tshark exited with code {return_code}."
+                    )
+
+    @staticmethod
+    def _decode_tshark_line(
+        line: str, target_address: str
+    ) -> dict[str, Any] | None:
+        try:
+            values = next(csv.reader([line], delimiter="\t", quotechar='"'))
+        except (csv.Error, StopIteration):
+            return None
+        if len(values) < len(TSHARK_FIELDS):
+            values.extend([""] * (len(TSHARK_FIELDS) - len(values)))
+        fields = dict(zip(TSHARK_FIELDS, values))
+
+        payload_text = fields["udp.payload"]
+        compact_hex = re.sub(r"[^0-9A-Fa-f]", "", payload_text)
+        if len(compact_hex) % 2:
+            compact_hex = compact_hex[:-1]
+        try:
+            application_bytes = bytes.fromhex(compact_hex)
+        except ValueError:
+            application_bytes = b""
+
+        header: PacketHeader | None = None
+        if len(application_bytes) >= HEADER_BYTES:
+            try:
+                header = PacketHeader.unpack(application_bytes)
+            except ValueError:
+                header = None
+
+        def integer(name: str) -> int:
+            try:
+                return int(fields[name], 0)
+            except (TypeError, ValueError):
+                return 0
+
+        epoch = finite_float(fields["frame.time_epoch"])
+        timestamp = (
+            datetime.fromtimestamp(epoch, timezone.utc)
+            .isoformat(timespec="milliseconds")
+            .replace("+00:00", "Z")
+            if epoch
+            else utc_timestamp()
+        )
+        direction = "TX" if fields["ip.dst"] == target_address else "RX"
+        checksum_status = {
+            "0": "Bad",
+            "1": "Good",
+            "2": "Unverified",
+            "3": "Not present",
+        }.get(fields["udp.checksum.status"], fields["udp.checksum.status"] or "Unknown")
+
+        route_scope: dict[str, Any] | None = None
+        payload_bytes = b""
+        if header is not None:
+            flag_names = []
+            if header.flags & FLAG_ECHO:
+                flag_names.append("ECHO")
+            if header.flags & FLAG_ACK:
+                flag_names.append("ACK")
+            unknown_flags = header.flags & ~(FLAG_ECHO | FLAG_ACK)
+            if unknown_flags:
+                flag_names.append(f"0x{unknown_flags:02X}")
+            payload_bytes = application_bytes[HEADER_BYTES:]
+            route_scope = {
+                "magic": f"0x{header.magic:08X}",
+                "sequence": header.sequence,
+                "route": header.route,
+                "routeName": ROUTE_DESCRIPTIONS.get(header.route, "Unknown"),
+                "flags": header.flags,
+                "flagNames": flag_names or ["NONE"],
+                "headerBytes": header.header_bytes,
+                "payloadBytes": header.payload_bytes,
+                "hostTxNs": str(header.host_tx_ns),
+                "boardProcCycles": str(header.board_proc_cycles),
+            }
+
+        sequence = route_scope["sequence"] if route_scope else "?"
+        route = f"R{route_scope['route']}" if route_scope else "UDP"
+        return {
+            "number": integer("frame.number"),
+            "timestamp": timestamp,
+            "direction": direction,
+            "summary": f"{direction} {route} sequence {sequence}",
+            "wireBytes": integer("frame.len"),
+            "ethernet": {
+                "source": fields["eth.src"],
+                "destination": fields["eth.dst"],
+                "type": fields["eth.type"],
+                "headerBytes": 14,
+            },
+            "ipv4": {
+                "source": fields["ip.src"],
+                "destination": fields["ip.dst"],
+                "totalBytes": integer("ip.len"),
+                "ttl": integer("ip.ttl"),
+                "protocol": 17,
+                "headerBytes": 20,
+            },
+            "udp": {
+                "sourcePort": integer("udp.srcport"),
+                "destinationPort": integer("udp.dstport"),
+                "lengthBytes": integer("udp.length"),
+                "checksum": checksum_status,
+                "headerBytes": 8,
+            },
+            "routeScope": route_scope,
+            "applicationBytes": len(application_bytes),
+            "rawHex": hex_preview(application_bytes),
+            "rawTruncated": len(application_bytes) > 96,
+            "payloadHex": hex_preview(payload_bytes, 64),
+            "payloadTruncated": len(payload_bytes) > 64,
+        }
+
+    def _stop_capture(self) -> None:
+        self._capture_stop_event.set()
+        with self._lock:
+            process = self._capture_process
+            output_thread = self._capture_thread
+            stderr_thread = self._capture_stderr_thread
+
+        if process is not None and process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=1.5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=1.0)
+
+        current = threading.current_thread()
+        for thread in (output_thread, stderr_thread):
+            if thread is not None and thread is not current and thread.is_alive():
+                thread.join(timeout=1.0)
+
+        with self._lock:
+            if self._capture_process is process:
+                self._capture_process = None
+            self._capture_thread = None
+            self._capture_stderr_thread = None
+            capture = self._state["capture"]
+            if capture["status"] in {"starting", "capturing"}:
+                capture["status"] = (
+                    "complete" if capture["captured"] else "idle"
+                )
+    def _validate(self, payload: dict[str, Any]) -> dict[str, Any]:
         engine = str(payload.get("engine", "python")).lower()
         if engine not in {"python", "winsock"}:
             raise ValueError("engine must be python or winsock")
@@ -173,6 +710,14 @@ class DemoController:
         if not 0.0 <= rate_mbps <= 100_000.0:
             raise ValueError("rateMbps must be 0..100000")
 
+        capture_enabled = bool(payload.get("captureEnabled", True))
+        capture_interface = str(payload.get("captureInterface", "auto")).strip()
+        valid_capture_interfaces = {"auto"} | {
+            item["id"] for item in self._capture_interfaces
+        }
+        if capture_interface not in valid_capture_interfaces:
+            raise ValueError("captureInterface is not available")
+
         return {
             "engine": engine,
             "address": address,
@@ -182,6 +727,8 @@ class DemoController:
             "count": count,
             "rateMbps": rate_mbps,
             "echo": bool(payload.get("echo", True)),
+            "captureEnabled": capture_enabled,
+            "captureInterface": capture_interface,
         }
 
     def start(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -206,8 +753,19 @@ class DemoController:
             }
             self._state["config"] = {
                 key: config[key]
-                for key in ("route", "payloadBytes", "count", "rateMbps", "echo")
+                for key in (
+                    "route",
+                    "payloadBytes",
+                    "count",
+                    "rateMbps",
+                    "echo",
+                    "captureEnabled",
+                    "captureInterface",
+                )
             }
+            self._state["capture"]["enabled"] = config["captureEnabled"]
+            if not config["captureEnabled"]:
+                self._state["capture"]["status"] = "disabled"
 
             logs_dir = DASHBOARD_ROOT / "logs"
             logs_dir.mkdir(parents=True, exist_ok=True)
@@ -226,6 +784,9 @@ class DemoController:
                     f"{config['count']:,} packets, {config['payloadBytes']} B payload"
                 ),
             )
+
+            if config["captureEnabled"]:
+                self._start_capture(config)
 
             target = self._run_python if config["engine"] == "python" else self._run_native
             self._worker = threading.Thread(
@@ -254,6 +815,7 @@ class DemoController:
         worker = self._worker
         if worker is not None and worker.is_alive():
             worker.join(timeout=2.0)
+        self._stop_capture()
         with self._lock:
             if self._log_file is not None:
                 self._log_file.close()
@@ -295,6 +857,10 @@ class DemoController:
                 self._state["status"] = "error"
                 self._append_log("error", f"{type(exc).__name__}: {exc}")
         finally:
+            # Allow line-buffered tshark output to reach the decoder. This wait
+            # occurs after the measured transmit interval.
+            time.sleep(0.20)
+            self._stop_capture()
             with self._lock:
                 self._process = None
                 if self._log_file is not None:
@@ -683,6 +1249,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "ok": True,
                     "service": "RouteScope",
                     "nativeAvailable": state["nativeAvailable"],
+                    "captureAvailable": state["capture"]["available"],
                 }
             )
         elif path == "/api/log":
@@ -730,13 +1297,19 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=DASHBOARD_ROOT / "bin" / "winsock_sender.exe",
     )
+    parser.add_argument(
+        "--tshark-exe",
+        type=Path,
+        default=None,
+        help="optional path to Wireshark tshark.exe",
+    )
     parser.add_argument("--open", action="store_true", help="open the local dashboard")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    controller = DemoController(args.native_exe)
+    controller = DemoController(args.native_exe, args.tshark_exe)
     DashboardHandler.controller = controller
     server = ThreadingHTTPServer((args.host, args.port), DashboardHandler)
     url = f"http://{args.host}:{args.port}/"

@@ -104,9 +104,32 @@
     .console{height:242px;overflow:auto;padding:11px 12px;border:1px solid rgba(130,175,195,.1);border-radius:8px;background:rgba(2,10,15,.65);scrollbar-width:thin}
     .log{display:grid;grid-template-columns:86px 58px auto 1fr;align-items:baseline;gap:8px;min-width:620px;padding:4px 0;color:#9eb8c4;font:9px/1.35 var(--mono);border-bottom:1px solid rgba(130,175,195,.045)}
     .log time{color:#4f6f7e}.start .level,.complete .level{color:var(--green)}.warn .level{color:var(--amber)}.error .level{color:var(--rose)}.route .level{color:var(--cyan)}.route-tag{padding:1px 4px;border:1px solid currentColor;border-radius:3px}
+    .capture-note{margin:-5px 0 2px;color:var(--muted2);font:9px/1.45 var(--mono)}
+    .packet-panel{margin-top:12px;padding:22px;min-width:0}.capture-summary{display:flex;align-items:center;gap:9px;color:var(--muted2);font:10px var(--mono)}
+    .capture-summary .capture-dot{width:7px;height:7px;border-radius:50%;background:var(--muted2)}
+    .capture-summary.capturing .capture-dot{background:var(--cyan);box-shadow:0 0 9px var(--cyan);animation:capturePulse 1s ease-in-out infinite}
+    .capture-summary.complete .capture-dot{background:var(--green)}.capture-summary.error .capture-dot{background:var(--rose)}
+    @keyframes capturePulse{50%{opacity:.35}}.packet-workbench{display:grid;grid-template-columns:310px minmax(0,1fr);gap:12px}
+    .packet-list,.packet-detail{height:390px;border:1px solid rgba(130,175,195,.1);border-radius:10px;background:rgba(2,10,15,.65)}
+    .packet-list{overflow:auto;padding:7px;scrollbar-width:thin}.packet-row{width:100%;display:grid;grid-template-columns:40px 34px 1fr auto;align-items:center;gap:8px;
+      padding:9px;border:1px solid transparent;border-radius:7px;color:var(--muted);background:transparent;text-align:left;cursor:pointer;font:9px var(--mono)}
+    .packet-row:hover{background:rgba(25,216,255,.05)}.packet-row.selected{border-color:rgba(25,216,255,.32);background:rgba(25,216,255,.09)}
+    .packet-row .frame{color:var(--muted2)}.packet-row .direction{padding:2px 4px;border:1px solid currentColor;border-radius:3px;text-align:center}
+    .packet-row .direction.tx{color:var(--cyan)}.packet-row .direction.rx{color:var(--green)}.packet-row strong{overflow:hidden;color:#c8e1ea;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+    .packet-row small{color:var(--muted2)}.packet-detail{overflow:auto;padding:14px;scrollbar-width:thin}.packet-empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted2);font:10px/1.6 var(--mono)}
+    .packet-empty strong{display:block;margin-bottom:4px;color:#bcd5df;font:600 13px var(--sans)}.schema{width:min(590px,100%);margin:15px auto 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:left}
+    .schema-row{display:grid;grid-template-columns:52px 118px 60px 1fr;gap:8px;padding:6px 9px;border-bottom:1px solid rgba(130,175,195,.07)}
+    .schema-row:last-child{border-bottom:0}.schema-row span:first-child{color:var(--cyan)}.packet-detail-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .packet-detail-head strong{font-size:14px}.packet-detail-head span{color:var(--muted2);font:9px var(--mono)}.layer-stack{display:grid;gap:7px}
+    .packet-layer{display:grid;grid-template-columns:145px 1fr;border:1px solid var(--line);border-left:3px solid var(--layer-color,var(--cyan));border-radius:8px;overflow:hidden;background:rgba(8,25,34,.72)}
+    .layer-title{padding:10px 11px;background:rgba(255,255,255,.018)}.layer-title strong,.layer-title span{display:block}.layer-title strong{font-size:11px}.layer-title span{margin-top:4px;color:var(--muted2);font:8px var(--mono)}
+    .layer-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(130,175,195,.06)}.layer-field{min-width:0;padding:7px 9px;background:#07141d}
+    .layer-field span,.layer-field strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer-field span{color:var(--muted2);font:8px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+    .layer-field strong{margin-top:3px;color:#c6dfe9;font:9px var(--mono)}.hex-block{margin-top:9px}.hex-block span{display:block;margin-bottom:5px;color:var(--muted2);font:8px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+    .hex-block code{display:block;padding:10px;border:1px solid var(--line);border-radius:7px;color:#92c8d9;background:#030d13;font:9px/1.65 var(--mono);white-space:pre-wrap;word-break:break-all}
     .empty{padding:22px 4px;color:var(--muted2);font:10px var(--mono)}footer{min-height:60px;display:flex;justify-content:space-between;align-items:center;color:#46616e;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
     @media(max-width:1180px){.workspace{grid-template-columns:1fr}.route-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:820px){.shell{width:min(100% - 24px,720px)}.bridge-pill{display:none}.hero{grid-template-columns:1fr;gap:24px;padding:44px 0 34px}.metrics{grid-template-columns:1fr 1fr}.telemetry{grid-template-columns:1fr}.chart-panel,.log-panel{height:auto;min-height:320px}}
+    @media(max-width:820px){.shell{width:min(100% - 24px,720px)}.bridge-pill{display:none}.hero{grid-template-columns:1fr;gap:24px;padding:44px 0 34px}.metrics{grid-template-columns:1fr 1fr}.telemetry{grid-template-columns:1fr}.chart-panel,.log-panel{height:auto;min-height:320px}.packet-workbench{grid-template-columns:1fr}.packet-list{height:190px}.packet-detail{height:auto;min-height:390px}}
     @media(max-width:560px){.hero h2{font-size:41px}.identity,.metrics,.route-grid,.form-row{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 22px 1fr}.pipeline .link:last-child{display:none}.route-panel,.controls,.chart-panel,.log-panel{padding:17px}footer{flex-direction:column;justify-content:center;align-items:flex-start}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
@@ -156,6 +179,9 @@
         <label><span>Route policy</span><select id="route"><option value="round-robin">Round-robin / all routes</option><option value="0">Route 0 / PL BRAM</option><option value="1">Route 1 / LPDDR5X</option><option value="2">Route 2 / Software CRC</option><option value="3">Route 3 / Drop sink</option></select></label>
         <div class="form-row"><label><span>Payload bytes</span><input id="payload" type="number" min="0" max="1440" value="1024"></label><label><span>Packet count</span><input id="count" type="number" min="1" max="10000000" value="1000"></label></div>
         <label><span>Target payload rate <b id="rate-label">10 Mbit/s</b></span><input id="target-rate" type="range" min="0" max="1000" step="5" value="10"></label>
+        <label class="toggle"><span><strong>Wireshark packet inspector</strong><small>Bounded 16-packet tshark sample</small></span><input id="capture-enabled" type="checkbox" checked><i></i></label>
+        <label id="capture-interface-field"><span>Capture adapter</span><select id="capture-interface"><option value="auto">Auto-detect board link</option></select></label>
+        <div id="capture-note" class="capture-note">Detecting Wireshark and capture adapters...</div>
         <button id="run-button" class="primary" type="submit">Start packet run</button>
       </form>
     </aside>
@@ -165,13 +191,35 @@
       <div class="comparison"><div class="compare-row"><span>Python socket</span><div><i id="python-bar"></i></div><strong id="python-result">No run</strong></div><div class="compare-row"><span>Native WinSock</span><div><i id="winsock-bar"></i></div><strong id="winsock-result">No run</strong></div></div></article>
     <article class="panel log-panel"><div class="heading"><div><div class="kicker">SESSION EVENT STREAM</div><h3>Route log</h3></div><a id="export-link" class="export disabled" href="/api/log">Export JSONL</a></div><div id="console" class="console"><div class="empty">Start a packet run to record route activity.</div></div></article>
   </section>
+  <section class="panel packet-panel">
+    <div class="heading"><div><div class="kicker">WIRESHARK LIVE SAMPLE</div><h3>Packet format inspector</h3></div><div id="capture-summary" class="capture-summary"><span class="capture-dot"></span><span id="capture-status">Waiting for bridge</span></div></div>
+    <div class="packet-workbench">
+      <div id="packet-list" class="packet-list"><div class="empty">No captured packets yet.</div></div>
+      <div id="packet-detail" class="packet-detail">
+        <div class="packet-empty"><div><strong>RouteScope application datagram</strong>Select a captured packet to inspect every layer.
+          <div class="schema">
+            <div class="schema-row"><span>0x00</span><b>Magic</b><span>u32 LE</span><span>0x504B5452</span></div>
+            <div class="schema-row"><span>0x04</span><b>Sequence</b><span>u32 LE</span><span>Packet sequence number</span></div>
+            <div class="schema-row"><span>0x08</span><b>Route</b><span>u8</span><span>0 PL, 1 XRAM, 2 CRC, 3 Drop</span></div>
+            <div class="schema-row"><span>0x09</span><b>Flags</b><span>u8</span><span>0x01 ECHO request</span></div>
+            <div class="schema-row"><span>0x0A</span><b>Header bytes</b><span>u16 LE</span><span>32</span></div>
+            <div class="schema-row"><span>0x0C</span><b>Payload bytes</b><span>u32 LE</span><span>0 to 1440</span></div>
+            <div class="schema-row"><span>0x10</span><b>Host TX time</b><span>u64 LE</span><span>Nanoseconds</span></div>
+            <div class="schema-row"><span>0x18</span><b>Board cycles</b><span>u64 LE</span><span>Filled in ACK</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
   <footer><span>VEK385 PACKET ROUTING DEMONSTRATOR</span><span>Standalone A78 &middot; AMD lwIP raw API &middot; AXI 1G Ethernet &middot; PL GEM0/J53B</span></footer>
 </main>
 <script>
 (function(){
   "use strict";
-  var engine="python",lastLogCount=-1,currentState=null;
+  var engine="python",lastLogCount=-1,currentState=null,captureControlsInitialised=false;
+  var captureInterfaceSignature="",lastPacketSignature="",selectedPacketNumber=null;
   var byId=function(id){return document.getElementById(id)};
+  var packetSchemaMarkup=byId("packet-detail").innerHTML;
   var fmt=function(value){return new Intl.NumberFormat("en-GB").format(value||0)};
   var rate=function(value){value=Number(value)||0;return value>=100?value.toFixed(1):value.toFixed(2)};
   document.querySelectorAll("[data-engine]").forEach(function(button){
@@ -179,10 +227,15 @@
       document.querySelectorAll("[data-engine]").forEach(function(item){item.classList.toggle("selected",item.dataset.engine===engine)})})
   });
   byId("target-rate").addEventListener("input",function(){byId("rate-label").textContent=this.value==="0"?"Maximum":this.value+" Mbit/s"});
+  byId("capture-enabled").addEventListener("change",function(){
+    var running=currentState&&(currentState.status==="running"||currentState.status==="stopping");
+    byId("capture-interface").disabled=running||!this.checked||!(currentState&&currentState.capture.available)
+  });
   byId("test-form").addEventListener("submit",async function(event){event.preventDefault();
     if(currentState&&(currentState.status==="running"||currentState.status==="stopping")){await fetch("/api/stop",{method:"POST"});return}
     var payload={engine:engine,address:byId("address").value,port:Number(byId("port").value),route:byId("route").value,
-      payloadBytes:Number(byId("payload").value),count:Number(byId("count").value),rateMbps:Number(byId("target-rate").value),echo:true};
+      payloadBytes:Number(byId("payload").value),count:Number(byId("count").value),rateMbps:Number(byId("target-rate").value),echo:true,
+      captureEnabled:byId("capture-enabled").checked,captureInterface:byId("capture-interface").value};
     var response=await fetch("/api/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     if(!response.ok)alert(await response.text())
   });
@@ -202,7 +255,60 @@
     state.routes.forEach(function(routeState){var card=document.querySelector("[data-route='"+routeState.id+"']");
       card.querySelector(".packets").textContent=fmt(routeState.sent);card.querySelector(".rate").textContent=rate(routeState.mbps);
       card.classList.toggle("active",Date.now()-routeState.lastActivityMs<900);card.querySelector(".bar i").style.width=routeState.sent?"100%":"0%"});
-    renderLogs(state.logs);drawChart(state.history);renderResults(state.lastResults)
+    renderCapture(state.capture,running);renderLogs(state.logs);drawChart(state.history);renderResults(state.lastResults)
+  }
+  function makeElement(tag,className,text){var element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=String(text);return element}
+  function renderCapture(capture,running){
+    var select=byId("capture-interface"),enabled=byId("capture-enabled"),interfaces=capture.interfaces||[];
+    var interfaceSignature=interfaces.map(function(item){return item.id+":"+item.label}).join("|");
+    if(interfaceSignature!==captureInterfaceSignature){
+      var previous=select.value||"auto";select.textContent="";select.appendChild(new Option("Auto-detect board link","auto"));
+      interfaces.forEach(function(item){select.appendChild(new Option(item.id+" · "+item.label,item.id))});
+      select.value=Array.from(select.options).some(function(option){return option.value===previous})?previous:"auto";
+      captureInterfaceSignature=interfaceSignature
+    }
+    if(!captureControlsInitialised){enabled.checked=Boolean(capture.available);captureControlsInitialised=true}
+    enabled.disabled=running||!capture.available;select.disabled=running||!capture.available||!enabled.checked;
+    var note=byId("capture-note");
+    note.textContent=capture.available?"tshark ready · Auto selects the adapter carrying the board route.":"Wireshark/tshark or an Npcap capture interface was not found.";
+    var summary=byId("capture-summary"),interfaceLabel=capture.interface?capture.interface.label:"";
+    summary.className="capture-summary "+capture.status;
+    var labels={idle:"Inspector ready",starting:"Starting capture",capturing:"Capturing",complete:"Sample complete",error:"Capture attention",unavailable:"Wireshark unavailable",disabled:"Inspector disabled"};
+    byId("capture-status").textContent=(labels[capture.status]||capture.status)+(interfaceLabel?" · "+interfaceLabel:"")+" · "+fmt(capture.captured)+" packets";
+    var packets=capture.packets||[],packetSignature=capture.status+":"+capture.captured+":"+(packets.length?packets[packets.length-1].number:"");
+    if(packetSignature===lastPacketSignature)return;lastPacketSignature=packetSignature;
+    var list=byId("packet-list");list.textContent="";
+    if(!packets.length){list.appendChild(makeElement("div","empty",capture.error||"No captured packets yet."));selectedPacketNumber=null;byId("packet-detail").innerHTML=packetSchemaMarkup;return}
+    if(!packets.some(function(packet){return packet.number===selectedPacketNumber}))selectedPacketNumber=packets[packets.length-1].number;
+    packets.slice().reverse().forEach(function(packet){
+      var row=makeElement("button","packet-row"+(packet.number===selectedPacketNumber?" selected":""));row.type="button";
+      row.appendChild(makeElement("span","frame","#"+packet.number));row.appendChild(makeElement("span","direction "+packet.direction.toLowerCase(),packet.direction));
+      row.appendChild(makeElement("strong","",packet.summary.replace(packet.direction+" ","")));row.appendChild(makeElement("small","",fmt(packet.wireBytes)+" B"));
+      row.addEventListener("click",function(){selectedPacketNumber=packet.number;list.querySelectorAll(".packet-row").forEach(function(item){item.classList.remove("selected")});row.classList.add("selected");renderPacketDetail(packet)});
+      list.appendChild(row)
+    });
+    renderPacketDetail(packets.find(function(packet){return packet.number===selectedPacketNumber})||packets[packets.length-1])
+  }
+  function addLayer(container,title,subtitle,color,fields){
+    var layer=makeElement("section","packet-layer");layer.style.setProperty("--layer-color",color);
+    var heading=makeElement("div","layer-title");heading.appendChild(makeElement("strong","",title));heading.appendChild(makeElement("span","",subtitle));layer.appendChild(heading);
+    var values=makeElement("div","layer-fields");fields.forEach(function(field){var cell=makeElement("div","layer-field");cell.appendChild(makeElement("span","",field[0]));cell.appendChild(makeElement("strong","",field[1]===undefined||field[1]===""?"—":field[1]));values.appendChild(cell)});
+    layer.appendChild(values);container.appendChild(layer)
+  }
+  function renderPacketDetail(packet){
+    if(!packet)return;var detail=byId("packet-detail");detail.textContent="";
+    var head=makeElement("div","packet-detail-head"),title=makeElement("strong","",packet.summary),meta=makeElement("span","",packet.timestamp+" · "+fmt(packet.wireBytes)+" wire bytes");head.append(title,meta);detail.appendChild(head);
+    var stack=makeElement("div","layer-stack");
+    addLayer(stack,"Ethernet II","14-byte link header","#19d8ff",[["Source MAC",packet.ethernet.source],["Destination MAC",packet.ethernet.destination],["EtherType",packet.ethernet.type],["Header size","14 bytes"]]);
+    addLayer(stack,"IPv4","Network header","#6ce5a3",[["Source",packet.ipv4.source],["Destination",packet.ipv4.destination],["Total length",packet.ipv4.totalBytes+" bytes"],["TTL / protocol",packet.ipv4.ttl+" / UDP (17)"]]);
+    addLayer(stack,"UDP","8-byte transport header","#ffbd5b",[["Source port",packet.udp.sourcePort],["Destination port",packet.udp.destinationPort],["UDP length",packet.udp.lengthBytes+" bytes"],["Checksum",packet.udp.checksum]]);
+    if(packet.routeScope){
+      var header=packet.routeScope;
+      addLayer(stack,"RouteScope PKTR","32-byte application header","#a989ff",[["Magic",header.magic],["Sequence",header.sequence],["Route","R"+header.route+" · "+header.routeName],["Flags","0x"+Number(header.flags).toString(16).padStart(2,"0").toUpperCase()+" · "+header.flagNames.join(", ")],["Header length",header.headerBytes+" bytes"],["Payload length",header.payloadBytes+" bytes"],["Host TX ns",header.hostTxNs],["Board cycles",header.boardProcCycles]]);
+    }else addLayer(stack,"UDP payload","RouteScope header not decoded","#ff6f91",[["Captured bytes",packet.applicationBytes],["Expected magic","0x504B5452"]]);
+    addLayer(stack,"Payload","Sequence-derived test pattern","#ff6f91",[["Captured application",packet.applicationBytes+" bytes"],["Preview",packet.payloadHex||"(no payload bytes)"]]);
+    detail.appendChild(stack);
+    var raw=makeElement("div","hex-block");raw.appendChild(makeElement("span","",packet.rawTruncated?"UDP payload hex · first 96 bytes":"UDP payload hex"));raw.appendChild(makeElement("code","",packet.rawHex||"(empty)"));detail.appendChild(raw)
   }
   function renderLogs(logs){if(logs.length===lastLogCount)return;lastLogCount=logs.length;var consoleBox=byId("console");consoleBox.textContent="";
     if(!logs.length){var empty=document.createElement("div");empty.className="empty";empty.textContent="Start a packet run to record route activity.";consoleBox.appendChild(empty);return}
