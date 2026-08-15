@@ -1,0 +1,31 @@
+# Reproducible tool caches and implementation intermediates
+**/.Xil/
+**/*.cache/
+**/*.gen/
+**/*.runs/
+**/*.sim/
+**/*.hw/
+**/*.ip_user_files/
+
+# Vivado/Vitis transient files. Project definitions, .xpr/.srcs, Vitis
+# components, XSA/PDI/ELF deliverables, and build-local AMD lwIP are retained.
+*.jou
+*.log
+*.str
+*.wdb
+*.wcfg
+*.dmp
+*.tmp
+*.bak
+
+# Python caches and host test captures
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/captures/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

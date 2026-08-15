@@ -1,0 +1,60 @@
+new_bif:
+{
+ id_code = 0x04db0093
+ extended_id_code = 0x01
+ id = 0x2
+ boot_config {smap_width=32}
+ image
+ {
+  name = pl_cfi
+  id = 0x18700001
+  partition
+  {
+   id = 0x105
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_unmask_markers.rnpi
+  }
+  partition
+  {
+   id = 0x205
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_shutdown.rnpi
+  }
+  partition
+  {
+   id = 0x103
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_unmask_markers.rcdo
+  }
+  partition
+  {
+   id = 0x203
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_clear.rcdo
+  }
+  partition
+  {
+   id = 0x303
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_markers.rcdo
+  }
+  partition
+  {
+   id = 0x305
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_markers.rnpi
+  }
+  partition
+  {
+   id = 0x403
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_mask.rcdo
+  }
+  partition
+  {
+   id = 0x405
+   type = cdo
+   file = ..\vek385_pl_eth_router_pld_mask.rnpi
+  }
+ }
+}

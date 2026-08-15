@@ -1,0 +1,507 @@
+axi_bram_ctrl_0:
+- axi_bram_ctrl
+- bram
+pl_mmi_clk_wiz:
+- clkx5_wiz
+- clk_wiz
+ps_wizard_0_mmi_0_cpm_cdx_dpu_high:
+- cpm_cdx_dpu_high
+- None
+ps_wizard_0_mmi_0_mmi_common:
+- mmi_common
+- None
+ps_wizard_0_mmi_0_mmi_dc:
+- mmi_dc
+- dcsub
+ps_wizard_0_mmi_0_mmi_dpdma:
+- mmi_dpdma
+- None
+ps_wizard_0_mmi_0_mmi_gpu:
+- mmi_gpu
+- None
+ps_wizard_0_mmi_0_mmi_gtyp_cfg:
+- mmi_gtyp_cfg
+- None
+ps_wizard_0_mmi_0_mmi_hdcp:
+- mmi_hdcp
+- None
+ps_wizard_0_mmi_0_mmi_pcie0:
+- mmi_pcie0
+- None
+ps_wizard_0_mmi_0_mmi_pcie0_slcr:
+- mmi_pcie0_slcr
+- xdmapcie
+ps_wizard_0_mmi_0_mmi_pcie_region_0:
+- mmi_pcie_region_0
+- None
+ps_wizard_0_mmi_0_mmi_pipe_gem_slcr:
+- mmi_pipe_gem_slcr
+- None
+ps_wizard_0_mmi_0_mmi_trng:
+- mmi_trng
+- None
+ps_wizard_0_mmi_0_mmi_udh_dp:
+- mmi_udh_dp
+- mmidp
+ps_wizard_0_mmi_0_mmi_udh_pll:
+- mmi_udh_pll
+- None
+ps_wizard_0_mmi_0_mmi_udh_slcr:
+- mmi_udh_slcr
+- None
+ps_wizard_0_mmi_0_mmi_usb2phy:
+- mmi_usb2phy
+- None
+ps_wizard_0_mmi_0_mmi_usb3phy_crpara:
+- mmi_usb3phy_crpara
+- None
+ps_wizard_0_mmi_0_mmi_usb3phy_tca:
+- mmi_usb3phy_tca
+- None
+ps_wizard_0_mmi_0_pmc_slave_boot:
+- pmc_slave_boot
+- None
+ps_wizard_0_mmi_0_pmc_slave_boot_stream:
+- pmc_slave_boot_stream
+- None
+ps_wizard_0_ps11_0_acpu_gic:
+- acpu_gic
+- scugic
+ps_wizard_0_ps11_0_adma_0:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_1:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_2:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_3:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_4:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_5:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_6:
+- adma
+- zdma
+ps_wizard_0_ps11_0_adma_7:
+- adma
+- zdma
+ps_wizard_0_ps11_0_apu_0:
+- apu
+- None
+ps_wizard_0_ps11_0_apu_1:
+- apu
+- None
+ps_wizard_0_ps11_0_apu_2:
+- apu
+- None
+ps_wizard_0_ps11_0_apu_3:
+- apu
+- None
+ps_wizard_0_ps11_0_asu_dma0:
+- asu_dma
+- csudma
+ps_wizard_0_ps11_0_canfd_0:
+- canfd
+- canfd
+ps_wizard_0_ps11_0_canfd_1:
+- canfd
+- canfd
+ps_wizard_0_ps11_0_canfd_2:
+- canfd
+- canfd
+ps_wizard_0_ps11_0_canfd_3:
+- canfd
+- canfd
+ps_wizard_0_ps11_0_coresight_0:
+- coresight
+- coresightps_dcc
+ps_wizard_0_ps11_0_coresight_fpd_stm:
+- coresight_fpd_stm
+- None
+ps_wizard_0_ps11_0_coresight_lpd_atm:
+- coresight_lpd_atm
+- None
+ps_wizard_0_ps11_0_cpm_cdx_dpu_high:
+- cpm_cdx_dpu_high
+- None
+ps_wizard_0_ps11_0_crf_0:
+- crf
+- None
+ps_wizard_0_ps11_0_crl_0:
+- crl
+- None
+ps_wizard_0_ps11_0_crp_0:
+- crp
+- None
+ps_wizard_0_ps11_0_ethernet_0:
+- ethernet
+- emacps
+ps_wizard_0_ps11_0_fpd_afi_0:
+- fpd_afi
+- None
+ps_wizard_0_ps11_0_fpd_afi_1:
+- fpd_afi
+- None
+ps_wizard_0_ps11_0_fpd_afi_2:
+- fpd_afi
+- None
+ps_wizard_0_ps11_0_fpd_afi_3:
+- fpd_afi
+- None
+ps_wizard_0_ps11_0_fpd_cmn:
+- fpd_cmn
+- None
+ps_wizard_0_ps11_0_fpd_slcr_0:
+- fpd_slcr
+- None
+ps_wizard_0_ps11_0_fpd_slcr_secure_0:
+- fpd_slcr_secure
+- None
+ps_wizard_0_ps11_0_fpd_slv_asilb_xmpu_0:
+- fpd_slv_asilb_xmpu
+- None
+ps_wizard_0_ps11_0_fpd_slv_asild_xmpu_0:
+- fpd_slv_asild_xmpu
+- None
+ps_wizard_0_ps11_0_fpd_systmr_ctrl:
+- fpd_systmr_ctrl
+- None
+ps_wizard_0_ps11_0_fpd_systmr_read:
+- fpd_systmr_read
+- None
+ps_wizard_0_ps11_0_gpio_2:
+- gpio
+- gpiops
+ps_wizard_0_ps11_0_i2c_0:
+- i2c
+- iicps
+ps_wizard_0_ps11_0_i2c_1:
+- i2c
+- iicps
+ps_wizard_0_ps11_0_ipi_0:
+- ipi
+- ipipsu
+ps_wizard_0_ps11_0_ipi_1_nobuf:
+- ipi
+- ipipsu
+ps_wizard_0_ps11_0_ipi_3:
+- ipi
+- ipipsu
+ps_wizard_0_ps11_0_ipi_4:
+- ipi
+- ipipsu
+ps_wizard_0_ps11_0_ipi_5:
+- ipi
+- ipipsu
+ps_wizard_0_ps11_0_ipi_6:
+- ipi
+- ipipsu
+ps_wizard_0_ps11_0_lpd_afi_0:
+- lpd_afi
+- None
+ps_wizard_0_ps11_0_lpd_iou_secure_slcr_0:
+- lpd_iou_secure_slcr
+- None
+ps_wizard_0_ps11_0_lpd_iou_slcr_0:
+- lpd_iou_slcr
+- None
+ps_wizard_0_ps11_0_lpd_slcr_0:
+- lpd_slcr
+- None
+ps_wizard_0_ps11_0_lpd_slcr_secure_0:
+- lpd_slcr_secure
+- None
+ps_wizard_0_ps11_0_lpd_systmr_ctrl:
+- lpd_systmr_ctrl
+- None
+ps_wizard_0_ps11_0_lpd_systmr_read:
+- lpd_systmr_read
+- None
+ps_wizard_0_ps11_0_lpd_xppu_0:
+- lpd_xppu
+- None
+ps_wizard_0_ps11_0_noc_pcie_0:
+- noc_pcie_0
+- None
+ps_wizard_0_ps11_0_ocm_ctrl_0:
+- ocm
+- None
+ps_wizard_0_ps11_0_ocm_ctrl_1:
+- ocm
+- None
+ps_wizard_0_ps11_0_ocm_ctrl_2:
+- ocm
+- None
+ps_wizard_0_ps11_0_ocm_ctrl_3:
+- ocm
+- None
+ps_wizard_0_ps11_0_ocm_xmpu_0:
+- ocm_xmpu
+- None
+ps_wizard_0_ps11_0_ocm_xmpu_1:
+- ocm_xmpu
+- None
+ps_wizard_0_ps11_0_pmc_aes:
+- pmc_aes
+- None
+ps_wizard_0_ps11_0_pmc_bbram_ctrl:
+- pmc_bbram_ctrl
+- None
+ps_wizard_0_ps11_0_pmc_cfi_cframe_0:
+- pmc_cfi_cframe
+- cframe
+ps_wizard_0_ps11_0_pmc_cfu_apb_0:
+- pmc_cfu_apb
+- cfupmc
+ps_wizard_0_ps11_0_pmc_dma_0:
+- pmc_dma
+- csudma
+ps_wizard_0_ps11_0_pmc_dma_1:
+- pmc_dma
+- csudma
+ps_wizard_0_ps11_0_pmc_efuse_cache:
+- pmc_efuse_cache
+- None
+ps_wizard_0_ps11_0_pmc_efuse_ctrl:
+- pmc_efuse_ctrl
+- None
+ps_wizard_0_ps11_0_pmc_global_0:
+- pmc_global
+- None
+ps_wizard_0_ps11_0_pmc_gpio_0:
+- pmc_gpio
+- gpiops
+ps_wizard_0_ps11_0_pmc_ospi_0:
+- pmc_ospi
+- ospipsv
+ps_wizard_0_ps11_0_pmc_ppu1_mdm_0:
+- pmc_ppu1_mdm
+- None
+ps_wizard_0_ps11_0_pmc_ram_npi:
+- pmc_ram_npi
+- None
+ps_wizard_0_ps11_0_pmc_rsa:
+- pmc_rsa
+- None
+ps_wizard_0_ps11_0_pmc_rtc_0:
+- pmc_rtc
+- rtcpsu
+ps_wizard_0_ps11_0_pmc_sha2:
+- pmc_sha2
+- None
+ps_wizard_0_ps11_0_pmc_sha3:
+- pmc_sha3
+- None
+ps_wizard_0_ps11_0_pmc_slave_boot:
+- pmc_slave_boot
+- None
+ps_wizard_0_ps11_0_pmc_slave_boot_stream:
+- pmc_slave_boot_stream
+- None
+ps_wizard_0_ps11_0_pmc_sysmon_0:
+- pmc_sysmon
+- sysmonpsv
+ps_wizard_0_ps11_0_pmc_trng:
+- pmc_trng
+- trngpsx
+ps_wizard_0_ps11_0_pmc_ufs_0:
+- pmc_ufs
+- None
+ps_wizard_0_ps11_0_pmc_ufs_xhci:
+- pmc_ufs_xhci
+- ufspsxc
+ps_wizard_0_ps11_0_pmc_xmpu_0:
+- pmc_xmpu
+- None
+ps_wizard_0_ps11_0_pmc_xppu_0:
+- pmc_xppu
+- None
+ps_wizard_0_ps11_0_pmc_xppu_npi_0:
+- pmc_xppu_npi
+- None
+ps_wizard_0_ps11_0_r52_0a_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_0a_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_0a_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_0b_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_0b_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_0b_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_0c_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_0c_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_0c_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_0d_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_0d_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_0d_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_0e_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_0e_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_0e_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_1a_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_1a_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_1a_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_1b_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_1b_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_1b_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_1c_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_1c_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_1c_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_1d_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_1d_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_1d_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_r52_1e_atcm_global:
+- r52_atcm_global
+- None
+ps_wizard_0_ps11_0_r52_1e_btcm_global:
+- r52_btcm_global
+- None
+ps_wizard_0_ps11_0_r52_1e_ctcm_global:
+- r52_ctcm_global
+- None
+ps_wizard_0_ps11_0_rpu_a:
+- rpu
+- None
+ps_wizard_0_ps11_0_rpu_b:
+- rpu
+- None
+ps_wizard_0_ps11_0_sbsauart_0:
+- sbsauart
+- uartpsv
+ps_wizard_0_ps11_0_sbsauart_1:
+- sbsauart
+- uartpsv
+ps_wizard_0_ps11_0_ttc_0:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_1:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_10:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_11:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_113:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_114:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_116:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_117:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_119:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_12:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_120:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_15:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_18:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_2:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_21:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_222:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_223:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_3:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_4:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_5:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_6:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_7:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_8:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_ttc_9:
+- ttc
+- ttcps
+ps_wizard_0_ps11_0_usb_1:
+- usb
+- None
+ps_wizard_0_ps11_0_usb_xhci_1:
+- usb_xhci
+- usbpsu

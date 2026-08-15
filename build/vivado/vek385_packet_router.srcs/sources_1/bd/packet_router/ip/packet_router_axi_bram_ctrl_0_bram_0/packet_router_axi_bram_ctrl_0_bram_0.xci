@@ -1,0 +1,228 @@
+{
+  "schema": "xilinx.com:schema:json_instance:1.0",
+  "ip_inst": {
+    "xci_name": "packet_router_axi_bram_ctrl_0_bram_0",
+    "cell_name": "axi_bram_ctrl_0_bram",
+    "component_reference": "xilinx.com:ip:emb_mem_gen:1.0",
+    "ip_revision": "12",
+    "gen_directory": "../../../../../../vek385_packet_router.gen/sources_1/bd/packet_router/ip/packet_router_axi_bram_ctrl_0_bram_0",
+    "parameters": {
+      "component_parameters": {
+        "XPM_SELECT": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "USE_MEMORY_BLOCK": [ { "value": "Memory_Controller", "resolve_type": "user", "usage": "all" } ],
+        "MEMORY_TYPE": [ { "value": "True_Dual_Port_RAM", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
+        "MEMORY_DEPTH": [ { "value": "2048", "value_src": "propagated", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "MEMORY_SIZE": [ { "value": "65536", "value_src": "propagated", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "MEMORY_PRIMITIVE": [ { "value": "BRAM", "resolve_type": "user", "usage": "all" } ],
+        "CLOCKING_MODE": [ { "value": "Common_Clock", "resolve_type": "user", "usage": "all" } ],
+        "ECC_MODE": [ { "value": "No_ECC", "resolve_type": "user", "enabled": false, "usage": "all" } ],
+        "ECC_TYPE": [ { "value": "NONE", "value_src": "propagated", "resolve_type": "user", "usage": "all" } ],
+        "ECC_BIT_RANGE": [ { "value": "7:0", "resolve_type": "user", "usage": "all" } ],
+        "MEMORY_INIT_FILE": [ { "value": "none", "resolve_type": "user", "usage": "all" } ],
+        "WAKEUP_TIME": [ { "value": "Disable_Sleep", "resolve_type": "user", "usage": "all" } ],
+        "AUTO_SLEEP_TIME": [ { "value": "0", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
+        "MESSAGE_CONTROL": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "VERSION": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "WRITE_DATA_WIDTH_A": [ { "value": "32", "value_src": "propagated", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "READ_DATA_WIDTH_A": [ { "value": "32", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
+        "ENABLE_BYTE_WRITES_A": [ { "value": "true", "resolve_type": "user", "format": "bool", "enabled": false, "usage": "all" } ],
+        "BYTE_WRITE_WIDTH_A": [ { "value": "8", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
+        "ADDR_WIDTH_A": [ { "value": "13", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "READ_RESET_VALUE_A": [ { "value": "0", "resolve_type": "user", "usage": "all" } ],
+        "MEMORY_INIT_PARAM": [ { "value": "0", "resolve_type": "user", "usage": "all" } ],
+        "READ_LATENCY_A": [ { "value": "1", "value_src": "propagated", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "WRITE_MODE_A": [ { "value": "WRITE_FIRST", "resolve_type": "user", "usage": "all" } ],
+        "RST_MODE_A": [ { "value": "SYNC", "resolve_type": "user", "usage": "all" } ],
+        "WRITE_DATA_WIDTH_B": [ { "value": "32", "value_src": "propagated", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "READ_DATA_WIDTH_B": [ { "value": "32", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
+        "ENABLE_BYTE_WRITES_B": [ { "value": "true", "resolve_type": "user", "format": "bool", "enabled": false, "usage": "all" } ],
+        "BYTE_WRITE_WIDTH_B": [ { "value": "8", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
+        "ADDR_WIDTH_B": [ { "value": "13", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "READ_RESET_VALUE_B": [ { "value": "0", "resolve_type": "user", "usage": "all" } ],
+        "READ_LATENCY_B": [ { "value": "1", "value_src": "propagated", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "WRITE_MODE_B": [ { "value": "WRITE_FIRST", "resolve_type": "user", "enabled": false, "usage": "all" } ],
+        "RST_MODE_B": [ { "value": "SYNC", "resolve_type": "user", "usage": "all" } ],
+        "ENABLE_32BIT_ADDRESS": [ { "value": "true", "value_src": "propagated", "value_permission": "bd_and_user", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+        "Component_Name": [ { "value": "packet_router_axi_bram_ctrl_0_bram_0", "resolve_type": "user", "usage": "all" } ],
+        "MEMORY_OPTIMIZATION": [ { "value": "optimize_memory", "resolve_type": "user", "usage": "all" } ],
+        "USE_EMBEDDED_CONSTRAINT": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+        "CASCADE_HEIGHT": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "ALGORITHM": [ { "value": "auto", "resolve_type": "user", "usage": "all" } ],
+        "SIM_ASSERT_CHK": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ],
+        "WRITE_PROTECT": [ { "value": "true", "resolve_type": "user", "format": "bool", "enabled": false, "usage": "all" } ],
+        "IGNORE_INIT_SYNTH": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "ENABLE_INIT_FILE_ECC": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ]
+      },
+      "model_parameters": {
+        "C_XPM_SELECT": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_MEMORY_TYPE": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_MEMORY_SIZE": [ { "value": "65536", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_MEMORY_PRIMITIVE": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_CLOCKING_MODE": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_ECC_MODE": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_ECC_TYPE": [ { "value": "NONE", "resolve_type": "generated", "usage": "all" } ],
+        "C_ECC_BIT_RANGE": [ { "value": "7:0", "resolve_type": "generated", "usage": "all" } ],
+        "C_MEMORY_INIT_FILE": [ { "value": "none", "resolve_type": "generated", "usage": "all" } ],
+        "C_WAKEUP_TIME": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_AUTO_SLEEP_TIME": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_MESSAGE_CONTROL": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_VERSION": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_WRITE_DATA_WIDTH_A": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_READ_DATA_WIDTH_A": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_BYTE_WRITE_WIDTH_A": [ { "value": "8", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_ADDR_WIDTH_A": [ { "value": "13", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_READ_RESET_VALUE_A": [ { "value": "0", "resolve_type": "generated", "usage": "all" } ],
+        "C_MEMORY_INIT_PARAM": [ { "value": "0", "resolve_type": "generated", "usage": "all" } ],
+        "C_READ_LATENCY_A": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_WRITE_MODE_A": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_RST_MODE_A": [ { "value": "SYNC", "resolve_type": "generated", "usage": "all" } ],
+        "C_WRITE_DATA_WIDTH_B": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_READ_DATA_WIDTH_B": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_BYTE_WRITE_WIDTH_B": [ { "value": "8", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_ADDR_WIDTH_B": [ { "value": "13", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_READ_RESET_VALUE_B": [ { "value": "0", "resolve_type": "generated", "usage": "all" } ],
+        "C_READ_LATENCY_B": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_WRITE_MODE_B": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_RST_MODE_B": [ { "value": "SYNC", "resolve_type": "generated", "usage": "all" } ],
+        "C_ENABLE_32BIT_ADDRESS": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_MEMORY_OPTIMIZATION": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_USE_EMBEDDED_CONSTRAINT": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_CASCADE_HEIGHT": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_ALGORITHM": [ { "value": "auto", "resolve_type": "generated", "usage": "all" } ],
+        "C_SIM_ASSERT_CHK": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_WRITE_PROTECT": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_IGNORE_INIT_SYNTH": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_ENABLE_INIT_FILE_ECC": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_Component_Name": [ { "value": "packet_router_axi_bram_ctrl_0_bram_0", "resolve_type": "generated", "usage": "all" } ]
+      },
+      "project_parameters": {
+        "ARCHITECTURE": [ { "value": "versal", "resolve_type": "generated", "usage": "all" } ],
+        "BASE_BOARD_PART": [ { "value": "xilinx.com:vek385_1:part0:1.0", "resolve_type": "generated", "usage": "all" } ],
+        "BOARD_CONNECTIONS": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "DEVICE": [ { "value": "xc2ve3858", "resolve_type": "generated", "usage": "all" } ],
+        "PACKAGE": [ { "value": "ssva2112", "resolve_type": "generated", "usage": "all" } ],
+        "PREFHDL": [ { "value": "VERILOG", "resolve_type": "generated", "usage": "all" } ],
+        "SILICON_REVISION": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED", "resolve_type": "generated", "usage": "all" } ],
+        "SPEEDGRADE": [ { "value": "-2MP", "resolve_type": "generated", "usage": "all" } ],
+        "STATIC_POWER": [ { "value": "S", "resolve_type": "generated", "usage": "all" } ],
+        "TEMPERATURE_GRADE": [ { "value": "E", "resolve_type": "generated", "usage": "all" } ]
+      },
+      "runtime_parameters": {
+        "IPCONTEXT": [ { "value": "IP_Integrator" } ],
+        "IPREVISION": [ { "value": "12" } ],
+        "MANAGED": [ { "value": "TRUE" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../vek385_packet_router.gen/sources_1/bd/packet_router/ip/packet_router_axi_bram_ctrl_0_bram_0" } ],
+        "SELECTEDSIMMODEL": [ { "value": "" } ],
+        "SHAREDDIR": [ { "value": "../../ipshared" } ],
+        "SWVERSION": [ { "value": "2026.1" } ],
+        "SYNTHESISFLOW": [ { "value": "OUT_OF_CONTEXT" } ]
+      }
+    },
+    "boundary": {
+      "ports": {
+        "clka": [ { "direction": "in" } ],
+        "rsta": [ { "direction": "in", "driver_value": "0" } ],
+        "ena": [ { "direction": "in", "driver_value": "0" } ],
+        "regcea": [ { "direction": "in", "driver_value": "1" } ],
+        "wea": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
+        "addra": [ { "direction": "in", "size_left": "12", "size_right": "0" } ],
+        "dina": [ { "direction": "in", "size_left": "31", "size_right": "0", "driver_value": "0" } ],
+        "douta": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
+        "clkb": [ { "direction": "in", "driver_value": "0" } ],
+        "rstb": [ { "direction": "in", "driver_value": "0" } ],
+        "enb": [ { "direction": "in", "driver_value": "0" } ],
+        "regceb": [ { "direction": "in", "driver_value": "1" } ],
+        "web": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
+        "addrb": [ { "direction": "in", "size_left": "12", "size_right": "0", "driver_value": "0" } ],
+        "dinb": [ { "direction": "in", "size_left": "31", "size_right": "0", "driver_value": "0" } ],
+        "doutb": [ { "direction": "out", "size_left": "31", "size_right": "0" } ]
+      },
+      "interfaces": {
+        "BRAM_PORTA": {
+          "vlnv": "xilinx.com:interface:bram:1.0",
+          "abstraction_type": "xilinx.com:interface:bram_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "MEM_ADDRESS_MODE": [ { "value": "BYTE_ADDRESS", "value_permission": "bd", "resolve_type": "user", "usage": "all" } ],
+            "MEM_SIZE": [ { "value": "8192", "value_src": "ip_propagated", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "MEM_WIDTH": [ { "value": "32", "value_src": "ip_propagated", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "MEM_ECC": [ { "value": "NONE", "value_src": "user_prop", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "MASTER_TYPE": [ { "value": "BRAM_CTRL", "value_src": "user", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "READ_WRITE_MODE": [ { "value": "READ_WRITE", "value_src": "propagated", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "READ_LATENCY": [ { "value": "1", "value_src": "user_prop", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "ADDR": [ { "physical_name": "addra" } ],
+            "CLK": [ { "physical_name": "clka" } ],
+            "DIN": [ { "physical_name": "dina" } ],
+            "DOUT": [ { "physical_name": "douta" } ],
+            "EN": [ { "physical_name": "ena" } ],
+            "RST": [ { "physical_name": "rsta" } ],
+            "WE": [ { "physical_name": "wea" } ]
+          }
+        },
+        "clka": {
+          "vlnv": "xilinx.com:signal:clock:1.0",
+          "abstraction_type": "xilinx.com:signal:clock_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "FREQ_HZ": [ { "value": "100000000", "value_permission": "bd", "resolve_type": "user", "format": "long", "usage": "all" } ],
+            "FREQ_TOLERANCE_HZ": [ { "value": "0", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_BUSIF": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_PORT": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_RESET": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "CLK": [ { "physical_name": "clka" } ]
+          }
+        },
+        "BRAM_PORTB": {
+          "vlnv": "xilinx.com:interface:bram:1.0",
+          "abstraction_type": "xilinx.com:interface:bram_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "MEM_ADDRESS_MODE": [ { "value": "BYTE_ADDRESS", "value_permission": "bd", "resolve_type": "user", "usage": "all" } ],
+            "MEM_SIZE": [ { "value": "8192", "value_src": "ip_propagated", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "MEM_WIDTH": [ { "value": "32", "value_src": "ip_propagated", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "MEM_ECC": [ { "value": "NONE", "value_src": "user_prop", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "MASTER_TYPE": [ { "value": "BRAM_CTRL", "value_src": "user", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "READ_WRITE_MODE": [ { "value": "READ_WRITE", "value_src": "propagated", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "READ_LATENCY": [ { "value": "1", "value_src": "user_prop", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "ADDR": [ { "physical_name": "addrb" } ],
+            "CLK": [ { "physical_name": "clkb" } ],
+            "DIN": [ { "physical_name": "dinb" } ],
+            "DOUT": [ { "physical_name": "doutb" } ],
+            "EN": [ { "physical_name": "enb" } ],
+            "RST": [ { "physical_name": "rstb" } ],
+            "WE": [ { "physical_name": "web" } ]
+          }
+        },
+        "clkb": {
+          "vlnv": "xilinx.com:signal:clock:1.0",
+          "abstraction_type": "xilinx.com:signal:clock_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "FREQ_HZ": [ { "value": "100000000", "value_permission": "bd", "resolve_type": "user", "format": "long", "usage": "all" } ],
+            "FREQ_TOLERANCE_HZ": [ { "value": "0", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_BUSIF": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_PORT": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_RESET": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "CLK": [ { "physical_name": "clkb" } ]
+          }
+        }
+      }
+    }
+  },
+  "checksum": "acafa0ce"
+}

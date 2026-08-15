@@ -1,0 +1,59 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "tcf-debug",
+      "request": "launch",
+      "name": "packet_router_pl_eth_app_hw_1",
+      "debugType": "baremetal-versal",
+      "attachToRunningTargetOptions": {
+        "targetSetupMode": "standalone",
+        "executeScript": true,
+        "scriptPath": ""
+      },
+      "autoAttachProcessChildren": false,
+      "target": {
+        "targetConnectionId": "Local",
+        "peersIniPath": "../../_ide/.peers.ini",
+        "context": "Versal"
+      },
+      "pathMap": [],
+      "targetSetup": {
+        "resetSystem": true,
+        "programDevice": true,
+        "partialBitstream": false,
+        "skipRevisionCheck": false,
+        "device": {
+          "plDevice": "Auto Detect",
+          "psDevice": "Auto Detect"
+        },
+        "enableRPUSplitMode": false,
+        "pdiFile": "${workspaceFolder}\\packet_router_pl_eth\\_ide\\bootimage\\resources\\vek385_pl_eth_router.pdi",
+        "supportsSegPdi": false,
+        "zuTraceOptions": {
+          "isSelected": false,
+          "traceType": "ONCHIP",
+          "scratchAddress": "0x160000",
+          "scratchSize": "0x40000",
+          "traceOutputPath": "",
+          "openCsdPath": ""
+        },
+        "downloadElf": [
+          {
+            "core": "cortexa78_0",
+            "resetProcessor": true,
+            "elfFile": "${workspaceFolder}\\packet_router_pl_eth\\build\\packet_router_pl_eth.elf",
+            "stopAtEntry": false,
+            "isSelfRelocatingApp": false,
+            "relativeAddress": ""
+          }
+        ],
+        "crossTriggerBreakpoints": {
+          "isSelected": false,
+          "breakpoints": []
+        }
+      },
+      "internalConsoleOptions": "openOnSessionStart"
+    }
+  ]
+}

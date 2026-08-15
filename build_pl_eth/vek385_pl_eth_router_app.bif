@@ -1,0 +1,11 @@
+/* Generated combined VEK385 PL-Ethernet hardware and application image. */
+new_bif:
+{
+    image { { type=bootimage, file=build_pl_eth/vek385_pl_eth_router_boot.pdi } }
+    image { { type=bootimage, file=build_pl_eth/vek385_pl_eth_router_pld.pdi } }
+    image
+    {
+        name=default_subsys, id=0x1c000000
+        { core=a78-0, file=C:/GIT/vek_385_eth/build_pl_eth/vitis_fixed/packet_router_pl_eth/build/packet_router_pl_eth.elf }
+    }
+}

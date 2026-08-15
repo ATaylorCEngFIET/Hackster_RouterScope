@@ -1,0 +1,1 @@
+set(DRIVER_LIST bram;canfd;cframe;cfupmc;clk_wiz;common;coresightps_dcc;csudma;dcsub;emacps;gpiops;iicps;ipipsu;mmidp;ospipsv;rtcpsu;scugic;sysmonpsv;trngpsx;ttcps;uartpsv;ufspsxc;usbpsu;video_common;xdmapcie;zdma)

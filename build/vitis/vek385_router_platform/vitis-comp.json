@@ -1,0 +1,64 @@
+{
+  "name": "vek385_router_platform",
+  "type": "PLATFORM",
+  "configuration": {
+    "description": "",
+    "xsa": "C:/GIT/vek_385_eth/build/vek385_packet_router.xsa",
+    "xsaPathInPlatform": "vek385_router_platform/hw/vek385_packet_router.xsa",
+    "emulationXsa": "",
+    "emulationXsaPathInPlatform": "",
+    "isCustomFSBL": false,
+    "fsblPath": "",
+    "pmufwElf": "",
+    "flow": "EMBEDDED",
+    "processorsMap": {
+      "cortexa78_0": "cortexa78",
+      "cortexa78_1": "cortexa78",
+      "cortexa78_2": "cortexa78",
+      "cortexa78_3": "cortexa78",
+      "cortexa78_4": "cortexa78",
+      "cortexa78_5": "cortexa78",
+      "cortexa78_6": "cortexa78",
+      "cortexa78_7": "cortexa78",
+      "cortexr52_0": "cortexr52",
+      "cortexr52_1": "cortexr52",
+      "cortexr52_2": "cortexr52",
+      "cortexr52_3": "cortexr52",
+      "cortexr52_4": "cortexr52",
+      "cortexr52_5": "cortexr52",
+      "cortexr52_6": "cortexr52",
+      "cortexr52_7": "cortexr52",
+      "cortexr52_8": "cortexr52",
+      "cortexr52_9": "cortexr52",
+      "pmc_0": "pmc",
+      "asu": "asu"
+    },
+    "supportedOS": [
+      "standalone",
+      "linux"
+    ],
+    "supportedFamily": "versal",
+    "stdGenHookList": [],
+    "componentType": "PLATFORM",
+    "domains": [
+      {
+        "name": "standalone_cortexa78_0",
+        "displayName": "standalone_cortexa78_0",
+        "processor": "cortexa78_0",
+        "cpuType": "cortex-a78",
+        "cpuInstance": "cortexa78_0",
+        "os": "standalone",
+        "architecture": "UNKNOWN_ARCH",
+        "appTemplate": "empty_application",
+        "isBootDomain": false,
+        "qemuData": "resources/standalone_cortexa78_0/qemu",
+        "qemuArgsFile": "resources/standalone_cortexa78_0/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/standalone_cortexa78_0/qemu/pmc_args.txt",
+        "isBSPGenReq": false
+      }
+    ],
+    "emptyToolchainConfiguration": []
+  },
+  "useSysrootToolchain": false,
+  "templateFlow": "VITIS"
+}

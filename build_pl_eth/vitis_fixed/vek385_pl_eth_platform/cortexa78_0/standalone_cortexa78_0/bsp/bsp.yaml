@@ -1,0 +1,1431 @@
+sdt: hw_artifacts/cortexa78_0_baremetal.dts
+family: Versal_2VE_2VM
+path: C:/GIT/vek_385_eth/build_pl_eth/vitis_fixed/vek385_pl_eth_platform/cortexa78_0/standalone_cortexa78_0/bsp
+config: None
+os: standalone
+os_info:
+  standalone:
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\bsp\standalone_v9_5
+os_config:
+  standalone:
+    standalone_el1_ns:
+      name: standalone_el1_ns
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Enable plain EL1 Nonsecure.
+    standalone_enable_minimal_xlat_tbl:
+      name: standalone_enable_minimal_xlat_tbl
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Configures translation table only for initial 4 TB address space.
+        Translation table size will be reduced by ~1 MB. It is applicable only for
+        CortexA78 BSP. Enable it by default to fit executable in OCM memory, If users
+        want to access peripheral/Memory mapped beyond 4 TB, it must be disabled.
+    standalone_enable_sw_intrusive_profiling:
+      name: standalone_enable_sw_intrusive_profiling
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      description: This option is not supported in the Unified Vitis IDE in this version.
+        Change to the classic IDE if you want to use this option
+    standalone_hypervisor_guest:
+      name: standalone_hypervisor_guest
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Enable hypervisor guest for EL1 Nonsecure. If hypervisor guest
+        is not selected, BSP will be built for EL3.
+    standalone_microblaze_exceptions:
+      name: standalone_microblaze_exceptions
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      description: Unused option and deprecated
+    standalone_pmu_sleep_timer:
+      name: standalone_pmu_sleep_timer
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      description: Deprecated in favor of xiltimer
+    standalone_profile_timer:
+      name: standalone_profile_timer
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      description: This option is not supported in the Unified Vitis IDE in this version.
+        Change to the classic IDE if you want to use this option
+    standalone_sleep_timer:
+      name: standalone_sleep_timer
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      description: Deprecated in favor of xiltimer
+    standalone_stdin:
+      name: standalone_stdin
+      permission: read_write
+      type: string
+      value: ps_wizard_0_ps11_0_sbsauart_0
+      default: ps_wizard_0_ps11_0_sbsauart_0
+      options:
+      - None
+      - ps_wizard_0_ps11_0_sbsauart_0
+      - ps_wizard_0_ps11_0_sbsauart_1
+      - ps_wizard_0_ps11_0_coresight_0
+      description: stdin peripheral
+    standalone_stdout:
+      name: standalone_stdout
+      permission: read_write
+      type: string
+      value: ps_wizard_0_ps11_0_sbsauart_0
+      default: ps_wizard_0_ps11_0_sbsauart_0
+      options:
+      - None
+      - ps_wizard_0_ps11_0_sbsauart_0
+      - ps_wizard_0_ps11_0_sbsauart_1
+      - ps_wizard_0_ps11_0_coresight_0
+      description: stdout peripheral
+    standalone_ttc_select_cntr:
+      name: standalone_ttc_select_cntr
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      description: Deprecated in favor of xiltimer
+    standalone_use_xen_pv_console:
+      name: standalone_use_xen_pv_console
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Use Xen PV console as console input/output
+    standalone_xpm_support:
+      name: standalone_xpm_support
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Enable xpm support
+toolchain_file: cortexa78_toolchain.cmake
+specs_file: Xilinx.spec
+proc: cortexa78_0
+proc_config:
+  cortexa78_0:
+    proc_archiver:
+      name: proc_archiver
+      permission: readonly
+      type: string
+      value: aarch64-none-elf-gcc-ar.exe
+      default: aarch64-none-elf-gcc-ar.exe
+      options: []
+      description: Archiver used to archive libraries for both BSP generation as well
+        as applications.
+    proc_assembler:
+      name: proc_assembler
+      permission: readonly
+      type: string
+      value: aarch64-none-elf-gcc
+      default: aarch64-none-elf-gcc
+      options: []
+      description: Assembler used to assemble both BSP/libraries and applications.
+    proc_compiler:
+      name: proc_compiler
+      permission: readonly
+      type: string
+      value: aarch64-none-elf-gcc.exe
+      default: aarch64-none-elf-gcc.exe
+      options: []
+      description: Compiler used to compile both BSP/libraries and applications.
+    proc_compiler_flags:
+      name: proc_compiler_flags
+      permission: readonly
+      type: string
+      value: ' -DSDT -DARMA78_EL3;-c'
+      default: ' -DSDT -DARMA78_EL3;-c'
+      options: []
+      description: Compiler Flags used in BSP and library generation.'-c'flag stands
+        for 'compile and assemble, but do not link'.Without this flag, gcc tries to
+        link the code, which will fail because there is no application involved during
+        libgen.'-O2' can be overwritten by extra compile flags.
+    proc_extra_compiler_flags:
+      name: proc_extra_compiler_flags
+      permission: read_write
+      type: string
+      value: ' -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns'
+      default: ' -O2 -g -Wall -Wextra -fno-tree-loop-distribute-patterns'
+      options: []
+      description: Extra Compiler Flags used in BSP and library generation
+template: empty_application
+compiler: gcc
+compiler_flags: ''
+include_folder: include
+lib_folder: lib
+libsrc_folder: libsrc
+drv_info:
+  axi_bram_ctrl_0:
+    driver: bram
+    ip_name: axi_bram_ctrl
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\bram_v4_14
+  axi_dma_0:
+    driver: axidma
+    ip_name: axi_dma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\axidma_v9_21
+  axi_ethernet_0:
+    driver: axiethernet
+    ip_name: axi_ethernet
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\axiethernet_v5_19
+  eth_axi_intc:
+    driver: intc
+    ip_name: axi_intc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\intc_v3_22
+  pl_mmi_clk_wiz:
+    driver: clk_wiz
+    ip_name: clkx5_wiz
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\clk_wiz_v1_11
+  ps_wizard_0_mmi_0_cpm_cdx_dpu_high: None
+  ps_wizard_0_mmi_0_mmi_common: None
+  ps_wizard_0_mmi_0_mmi_dc:
+    driver: dcsub
+    ip_name: mmi_dc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\dcsub
+  ps_wizard_0_mmi_0_mmi_dpdma: None
+  ps_wizard_0_mmi_0_mmi_gpu: None
+  ps_wizard_0_mmi_0_mmi_gtyp_cfg: None
+  ps_wizard_0_mmi_0_mmi_hdcp: None
+  ps_wizard_0_mmi_0_mmi_pcie0: None
+  ps_wizard_0_mmi_0_mmi_pcie0_slcr:
+    driver: xdmapcie
+    ip_name: mmi_pcie0_slcr
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\xdmapcie_v3_2
+  ps_wizard_0_mmi_0_mmi_pcie_region_0: None
+  ps_wizard_0_mmi_0_mmi_pipe_gem_slcr: None
+  ps_wizard_0_mmi_0_mmi_trng: None
+  ps_wizard_0_mmi_0_mmi_udh_dp:
+    driver: mmidp
+    ip_name: mmi_udh_dp
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\mmidp
+  ps_wizard_0_mmi_0_mmi_udh_pll: None
+  ps_wizard_0_mmi_0_mmi_udh_slcr: None
+  ps_wizard_0_mmi_0_mmi_usb2phy: None
+  ps_wizard_0_mmi_0_mmi_usb3phy_crpara: None
+  ps_wizard_0_mmi_0_mmi_usb3phy_tca: None
+  ps_wizard_0_mmi_0_pmc_slave_boot: None
+  ps_wizard_0_mmi_0_pmc_slave_boot_stream: None
+  ps_wizard_0_ps11_0_acpu_gic:
+    driver: scugic
+    ip_name: acpu_gic
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\scugic_v5_7
+  ps_wizard_0_ps11_0_adma_0:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_1:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_2:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_3:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_4:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_5:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_6:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_adma_7:
+    driver: zdma
+    ip_name: adma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\zdma_v1_22
+  ps_wizard_0_ps11_0_apu_0: None
+  ps_wizard_0_ps11_0_apu_1: None
+  ps_wizard_0_ps11_0_apu_2: None
+  ps_wizard_0_ps11_0_apu_3: None
+  ps_wizard_0_ps11_0_asu_dma0:
+    driver: csudma
+    ip_name: asu_dma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\csudma_v1_19
+  ps_wizard_0_ps11_0_canfd_0:
+    driver: canfd
+    ip_name: canfd
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\canfd_v2_12
+  ps_wizard_0_ps11_0_canfd_1:
+    driver: canfd
+    ip_name: canfd
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\canfd_v2_12
+  ps_wizard_0_ps11_0_canfd_2:
+    driver: canfd
+    ip_name: canfd
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\canfd_v2_12
+  ps_wizard_0_ps11_0_canfd_3:
+    driver: canfd
+    ip_name: canfd
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\canfd_v2_12
+  ps_wizard_0_ps11_0_coresight_0:
+    driver: coresightps_dcc
+    ip_name: coresight
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\coresightps_dcc_v1_13
+  ps_wizard_0_ps11_0_coresight_fpd_stm: None
+  ps_wizard_0_ps11_0_coresight_lpd_atm: None
+  ps_wizard_0_ps11_0_cpm_cdx_dpu_high: None
+  ps_wizard_0_ps11_0_crf_0: None
+  ps_wizard_0_ps11_0_crl_0: None
+  ps_wizard_0_ps11_0_crp_0: None
+  ps_wizard_0_ps11_0_ethernet_0:
+    driver: emacps
+    ip_name: ethernet
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\emacps_v3_24
+  ps_wizard_0_ps11_0_fpd_afi_0: None
+  ps_wizard_0_ps11_0_fpd_afi_1: None
+  ps_wizard_0_ps11_0_fpd_afi_2: None
+  ps_wizard_0_ps11_0_fpd_afi_3: None
+  ps_wizard_0_ps11_0_fpd_cmn: None
+  ps_wizard_0_ps11_0_fpd_slcr_0: None
+  ps_wizard_0_ps11_0_fpd_slcr_secure_0: None
+  ps_wizard_0_ps11_0_fpd_slv_asilb_xmpu_0: None
+  ps_wizard_0_ps11_0_fpd_slv_asild_xmpu_0: None
+  ps_wizard_0_ps11_0_fpd_systmr_ctrl: None
+  ps_wizard_0_ps11_0_fpd_systmr_read: None
+  ps_wizard_0_ps11_0_gpio_2:
+    driver: gpiops
+    ip_name: gpio
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\gpiops_v3_15
+  ps_wizard_0_ps11_0_i2c_0:
+    driver: iicps
+    ip_name: i2c
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\iicps_v3_23
+  ps_wizard_0_ps11_0_i2c_1:
+    driver: iicps
+    ip_name: i2c
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\iicps_v3_23
+  ps_wizard_0_ps11_0_ipi_0:
+    driver: ipipsu
+    ip_name: ipi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ipipsu_v2_19
+  ps_wizard_0_ps11_0_ipi_1_nobuf:
+    driver: ipipsu
+    ip_name: ipi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ipipsu_v2_19
+  ps_wizard_0_ps11_0_ipi_3:
+    driver: ipipsu
+    ip_name: ipi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ipipsu_v2_19
+  ps_wizard_0_ps11_0_ipi_4:
+    driver: ipipsu
+    ip_name: ipi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ipipsu_v2_19
+  ps_wizard_0_ps11_0_ipi_5:
+    driver: ipipsu
+    ip_name: ipi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ipipsu_v2_19
+  ps_wizard_0_ps11_0_ipi_6:
+    driver: ipipsu
+    ip_name: ipi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ipipsu_v2_19
+  ps_wizard_0_ps11_0_lpd_afi_0: None
+  ps_wizard_0_ps11_0_lpd_iou_secure_slcr_0: None
+  ps_wizard_0_ps11_0_lpd_iou_slcr_0: None
+  ps_wizard_0_ps11_0_lpd_slcr_0: None
+  ps_wizard_0_ps11_0_lpd_slcr_secure_0: None
+  ps_wizard_0_ps11_0_lpd_systmr_ctrl: None
+  ps_wizard_0_ps11_0_lpd_systmr_read: None
+  ps_wizard_0_ps11_0_lpd_xppu_0: None
+  ps_wizard_0_ps11_0_noc_pcie_0: None
+  ps_wizard_0_ps11_0_ocm_ctrl_0: None
+  ps_wizard_0_ps11_0_ocm_ctrl_1: None
+  ps_wizard_0_ps11_0_ocm_ctrl_2: None
+  ps_wizard_0_ps11_0_ocm_ctrl_3: None
+  ps_wizard_0_ps11_0_ocm_xmpu_0: None
+  ps_wizard_0_ps11_0_ocm_xmpu_1: None
+  ps_wizard_0_ps11_0_pmc_aes: None
+  ps_wizard_0_ps11_0_pmc_bbram_ctrl: None
+  ps_wizard_0_ps11_0_pmc_cfi_cframe_0:
+    driver: cframe
+    ip_name: pmc_cfi_cframe
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\cframe_v2_0
+  ps_wizard_0_ps11_0_pmc_cfu_apb_0:
+    driver: cfupmc
+    ip_name: pmc_cfu_apb
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\cfupmc_v2_0
+  ps_wizard_0_ps11_0_pmc_dma_0:
+    driver: csudma
+    ip_name: pmc_dma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\csudma_v1_19
+  ps_wizard_0_ps11_0_pmc_dma_1:
+    driver: csudma
+    ip_name: pmc_dma
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\csudma_v1_19
+  ps_wizard_0_ps11_0_pmc_efuse_cache: None
+  ps_wizard_0_ps11_0_pmc_efuse_ctrl: None
+  ps_wizard_0_ps11_0_pmc_global_0: None
+  ps_wizard_0_ps11_0_pmc_gpio_0:
+    driver: gpiops
+    ip_name: pmc_gpio
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\gpiops_v3_15
+  ps_wizard_0_ps11_0_pmc_ospi_0:
+    driver: ospipsv
+    ip_name: pmc_ospi
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ospipsv_v1_14
+  ps_wizard_0_ps11_0_pmc_ppu1_mdm_0: None
+  ps_wizard_0_ps11_0_pmc_ram_npi: None
+  ps_wizard_0_ps11_0_pmc_rsa: None
+  ps_wizard_0_ps11_0_pmc_rtc_0:
+    driver: rtcpsu
+    ip_name: pmc_rtc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\rtcpsu_v1_17
+  ps_wizard_0_ps11_0_pmc_sha2: None
+  ps_wizard_0_ps11_0_pmc_sha3: None
+  ps_wizard_0_ps11_0_pmc_slave_boot: None
+  ps_wizard_0_ps11_0_pmc_slave_boot_stream: None
+  ps_wizard_0_ps11_0_pmc_sysmon_0:
+    driver: sysmonpsv
+    ip_name: pmc_sysmon
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\sysmonpsv_v5_3
+  ps_wizard_0_ps11_0_pmc_trng:
+    driver: trngpsx
+    ip_name: pmc_trng
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\trngpsx_v1_6
+  ps_wizard_0_ps11_0_pmc_ufs_0: None
+  ps_wizard_0_ps11_0_pmc_ufs_xhci:
+    driver: ufspsxc
+    ip_name: pmc_ufs_xhci
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ufspsxc_v1_2
+  ps_wizard_0_ps11_0_pmc_xmpu_0: None
+  ps_wizard_0_ps11_0_pmc_xppu_0: None
+  ps_wizard_0_ps11_0_pmc_xppu_npi_0: None
+  ps_wizard_0_ps11_0_r52_0a_atcm_global: None
+  ps_wizard_0_ps11_0_r52_0a_btcm_global: None
+  ps_wizard_0_ps11_0_r52_0a_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_0b_atcm_global: None
+  ps_wizard_0_ps11_0_r52_0b_btcm_global: None
+  ps_wizard_0_ps11_0_r52_0b_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_0c_atcm_global: None
+  ps_wizard_0_ps11_0_r52_0c_btcm_global: None
+  ps_wizard_0_ps11_0_r52_0c_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_0d_atcm_global: None
+  ps_wizard_0_ps11_0_r52_0d_btcm_global: None
+  ps_wizard_0_ps11_0_r52_0d_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_0e_atcm_global: None
+  ps_wizard_0_ps11_0_r52_0e_btcm_global: None
+  ps_wizard_0_ps11_0_r52_0e_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_1a_atcm_global: None
+  ps_wizard_0_ps11_0_r52_1a_btcm_global: None
+  ps_wizard_0_ps11_0_r52_1a_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_1b_atcm_global: None
+  ps_wizard_0_ps11_0_r52_1b_btcm_global: None
+  ps_wizard_0_ps11_0_r52_1b_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_1c_atcm_global: None
+  ps_wizard_0_ps11_0_r52_1c_btcm_global: None
+  ps_wizard_0_ps11_0_r52_1c_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_1d_atcm_global: None
+  ps_wizard_0_ps11_0_r52_1d_btcm_global: None
+  ps_wizard_0_ps11_0_r52_1d_ctcm_global: None
+  ps_wizard_0_ps11_0_r52_1e_atcm_global: None
+  ps_wizard_0_ps11_0_r52_1e_btcm_global: None
+  ps_wizard_0_ps11_0_r52_1e_ctcm_global: None
+  ps_wizard_0_ps11_0_rpu_a: None
+  ps_wizard_0_ps11_0_rpu_b: None
+  ps_wizard_0_ps11_0_sbsauart_0:
+    driver: uartpsv
+    ip_name: sbsauart
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\uartpsv_v1_14
+  ps_wizard_0_ps11_0_sbsauart_1:
+    driver: uartpsv
+    ip_name: sbsauart
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\uartpsv_v1_14
+  ps_wizard_0_ps11_0_ttc_0:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_1:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_10:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_11:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_113:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_114:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_116:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_117:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_119:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_12:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_120:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_15:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_18:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_2:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_21:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_222:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_223:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_3:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_4:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_5:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_6:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_7:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_8:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_ttc_9:
+    driver: ttcps
+    ip_name: ttc
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_23
+  ps_wizard_0_ps11_0_usb_1: None
+  ps_wizard_0_ps11_0_usb_xhci_1:
+    driver: usbpsu
+    ip_name: usb_xhci
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\usbpsu_v1_19
+lib_info:
+  xiltimer:
+    path: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xiltimer_v2_4
+    examples: {}
+  lwip220:
+    path: C:\GIT\vek_385_eth\build_pl_eth\local_embeddedsw_vitis_fixed\sw_services\lwip220_v1_4
+    examples:
+      lwip_example_igmp_main.c:
+      - lwip_example_igmp_app.c
+      - lwip_example_igmp_app.h
+      - lwip_example_platform.c
+      - lwip_example_platform.h
+      - lwip_example_platform_config.h
+      - lwip_example_platform_mb.c
+      - lwip_example_platform_zynq.c
+      - lwip_example_platform_zynqmp.c
+      - lwip_example_i2c_access.c
+      - lwip_example_iic_phyreset.c
+      - lwip_example_sfp.c
+      - lwip_example_si5324.c
+      lwip_example_tftpclient_main.c:
+      - lwip_example_tftp_client.c
+      - lwip_example_tftpclient_common.h
+      - lwip_example_tftp_platform_fs.c
+      - lwip_example_tftp_platform_fs.h
+      - lwip_example_platform.c
+      - lwip_example_platform.h
+      - lwip_example_platform_config.h
+      - lwip_example_platform_mb.c
+      - lwip_example_platform_zynq.c
+      - lwip_example_platform_zynqmp.c
+      - lwip_example_i2c_access.c
+      - lwip_example_iic_phyreset.c
+      - lwip_example_sfp.c
+      - lwip_example_si5324.c
+      lwip_example_tftpserver_main.c:
+      - lwip_example_tftp_server.c
+      - lwip_example_tftpserver_common.h
+      - lwip_example_tftp_platform_fs.c
+      - lwip_example_tftp_platform_fs.h
+      - lwip_example_platform.c
+      - lwip_example_platform.h
+      - lwip_example_platform_config.h
+      - lwip_example_platform_mb.c
+      - lwip_example_platform_zynq.c
+      - lwip_example_platform_zynqmp.c
+      - lwip_example_i2c_access.c
+      - lwip_example_iic_phyreset.c
+      - lwip_example_sfp.c
+      - lwip_example_si5324.c
+      lwip_example_ws_main.c:
+      - lwip_example_webserver.c
+      - lwip_example_webserver.h
+      - lwip_example_web_utils.c
+      - lwip_example_ws_http_response.c
+      - lwip_example_ws_platform_fs.c
+      - lwip_example_tftp_platform_fs.h
+      - lwip_example_platform.c
+      - lwip_example_platform.h
+      - lwip_example_platform_config.h
+      - lwip_example_platform_mb.c
+      - lwip_example_platform_zynq.c
+      - lwip_example_platform_zynqmp.c
+      - lwip_example_i2c_access.c
+      - lwip_example_iic_phyreset.c
+      - lwip_example_sfp.c
+      - lwip_example_si5324.c
+      freertos_lwip_example_igmp_main.c:
+      - lwip_example_iic_phyreset.c
+      - lwip_example_platform_config.h
+      - freertos_lwip_example_igmp_app.c
+      - freertos_lwip_example_igmp_app.h
+      freertos_lwip_example_tftpclient_main.c:
+      - lwip_example_iic_phyreset.c
+      - lwip_example_platform_config.h
+      - freertos_lwip_example_tftp_platform_fs.c
+      - freertos_lwip_example_tftp_platform_fs.h
+      - freertos_lwip_example_tftp_client.c
+      - freertos_lwip_example_tftpclient_common.h
+      freertos_lwip_example_tftpserver_main.c:
+      - lwip_example_iic_phyreset.c
+      - lwip_example_platform_config.h
+      - freertos_lwip_example_tftp_platform_fs.c
+      - freertos_lwip_example_tftp_platform_fs.h
+      - freertos_lwip_example_tftp_server.c
+      - freertos_lwip_example_tftpserver_common.h
+      freertos_lwip_example_ws_main.c:
+      - lwip_example_iic_phyreset.c
+      - lwip_example_platform_config.h
+      - freertos_lwip_example_ws_platform_fs.c
+      - freertos_lwip_example_web_utils.c
+      - freertos_lwip_example_ws_http_response.c
+      - freertos_lwip_example_webserver.c
+      - freertos_lwip_example_webserver.h
+lib_config:
+  xiltimer:
+    XILTIMER_en_interval_timer:
+      name: XILTIMER_en_interval_timer
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Enable Interval Timer
+    XILTIMER_sleep_timer:
+      name: XILTIMER_sleep_timer
+      permission: read_write
+      type: string
+      value: Default
+      default: Default
+      options:
+      - Default
+      - ps_wizard_0_ps11_0_ttc_21
+      - ps_wizard_0_ps11_0_ttc_18
+      - ps_wizard_0_ps11_0_ttc_15
+      - ps_wizard_0_ps11_0_ttc_12
+      - ps_wizard_0_ps11_0_ttc_9
+      - ps_wizard_0_ps11_0_ttc_6
+      - ps_wizard_0_ps11_0_ttc_3
+      - ps_wizard_0_ps11_0_ttc_0
+      description: This parameter is used to select specific timer for sleep functionality
+    XILTIMER_tick_timer:
+      name: XILTIMER_tick_timer
+      permission: read_write
+      type: string
+      value: None
+      default: None
+      options:
+      - None
+      - ps_wizard_0_ps11_0_ttc_21
+      - ps_wizard_0_ps11_0_ttc_18
+      - ps_wizard_0_ps11_0_ttc_15
+      - ps_wizard_0_ps11_0_ttc_12
+      - ps_wizard_0_ps11_0_ttc_9
+      - ps_wizard_0_ps11_0_ttc_6
+      - ps_wizard_0_ps11_0_ttc_3
+      - ps_wizard_0_ps11_0_ttc_0
+      description: This parameter is used to select specific timer for tick functionality
+  lwip220:
+    lwip220_acd_debug:
+      name: lwip220_acd_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug acd feature
+    lwip220_api_mode:
+      name: lwip220_api_mode
+      permission: read_write
+      type: string
+      value: RAW_API
+      default: RAW_API
+      options:
+      - RAW_API
+      - SOCKET_API
+      description: Mode of operation for lwIP (RAW API/Sockets API)
+    lwip220_arp_queueing:
+      name: lwip220_arp_queueing
+      permission: read_write
+      type: integer
+      value: '1'
+      default: '1'
+      options:
+      - '0'
+      - '1'
+      description: If enabled outgoing packets are queued during hardware address
+        resolution.
+    lwip220_arp_table_size:
+      name: lwip220_arp_table_size
+      permission: read_write
+      type: integer
+      value: '10'
+      default: '10'
+      options: []
+      description: Number of active hardware address IP address pairs cached.
+    lwip220_debug:
+      name: lwip220_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Turn on lwIP Debug?
+    lwip220_debug_options:
+      name: lwip220_debug_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Turn on lwIP Debug?
+    lwip220_default_tcp_recvmbox_size:
+      name: lwip220_default_tcp_recvmbox_size
+      permission: read_write
+      type: integer
+      value: '200'
+      default: '200'
+      options: []
+      description: Size of TCP receive mbox queue.
+    lwip220_default_udp_recvmbox_size:
+      name: lwip220_default_udp_recvmbox_size
+      permission: read_write
+      type: integer
+      value: '100'
+      default: '100'
+      options: []
+      description: Size of UDP receive mbox queue.
+    lwip220_dhcp:
+      name: lwip220_dhcp
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Is DHCP required?
+    lwip220_dhcp_debug:
+      name: lwip220_dhcp_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug dhcp protocol
+    lwip220_dhcp_options:
+      name: lwip220_dhcp_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Is DHCP required?
+    lwip220_icmp_debug:
+      name: lwip220_icmp_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug ICMP protocol
+    lwip220_icmp_options:
+      name: lwip220_icmp_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: ICMP Options
+    lwip220_icmp_ttl:
+      name: lwip220_icmp_ttl
+      permission: read_write
+      type: integer
+      value: '255'
+      default: '255'
+      options: []
+      description: ICMP TTL value
+    lwip220_igmp_debug:
+      name: lwip220_igmp_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug IGMP protocol
+    lwip220_igmp_options:
+      name: lwip220_igmp_options
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: IGMP Options
+    lwip220_ip_debug:
+      name: lwip220_ip_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug IP layer
+    lwip220_ip_default_ttl:
+      name: lwip220_ip_default_ttl
+      permission: read_write
+      type: integer
+      value: '255'
+      default: '255'
+      options: []
+      description: Global default TTL used by transport layers
+    lwip220_ip_forward:
+      name: lwip220_ip_forward
+      permission: read_write
+      type: integer
+      value: '0'
+      default: '0'
+      options:
+      - '0'
+      - '1'
+      description: Enable forwarding IP packets across network interfaces.
+    lwip220_ip_frag:
+      name: lwip220_ip_frag
+      permission: read_write
+      type: integer
+      value: '1'
+      default: '1'
+      options:
+      - '0'
+      - '1'
+      description: Fragment outgoing IP packets if their size exceeds MTU
+    lwip220_ip_frag_max_mtu:
+      name: lwip220_ip_frag_max_mtu
+      permission: read_write
+      type: integer
+      value: '1500'
+      default: '1500'
+      options: []
+      description: Assumed max MTU on any interface for IP frag buffer
+    lwip220_ip_options:
+      name: lwip220_ip_options
+      permission: read_write
+      type: integer
+      value: '0'
+      default: '0'
+      options:
+      - '0'
+      - '1'
+      description: 1 = IP options are allowed (but not parsed). 0 = packets with IP
+        options are dropped
+    lwip220_ip_reass_max_pbufs:
+      name: lwip220_ip_reass_max_pbufs
+      permission: read_write
+      type: integer
+      value: '128'
+      default: '128'
+      options: []
+      description: Reassembly PBUF Queue Length
+    lwip220_ip_reassembly:
+      name: lwip220_ip_reassembly
+      permission: read_write
+      type: integer
+      value: '1'
+      default: '1'
+      options:
+      - '0'
+      - '1'
+      description: Reassemble incoming fragmented IP packets
+    lwip220_ipv6_enable:
+      name: lwip220_ipv6_enable
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: IPv6 enable value
+    lwip220_ipv6_options:
+      name: lwip220_ipv6_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: IPv6 Options
+    lwip220_lwip_dhcp_does_acd_check:
+      name: lwip220_lwip_dhcp_does_acd_check
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: ACD check on offered addresses?
+    lwip220_lwip_tcpip_core_locking_input:
+      name: lwip220_lwip_tcpip_core_locking_input
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: TCPIP input core locking
+    lwip220_mem_size:
+      name: lwip220_mem_size
+      permission: read_write
+      type: integer
+      value: '131072'
+      default: '131072'
+      options: []
+      description: Size of the heap memory (bytes).
+    lwip220_memp_n_pbuf:
+      name: lwip220_memp_n_pbuf
+      permission: read_write
+      type: integer
+      value: '16'
+      default: '16'
+      options: []
+      description: Number of memp struct pbufs. Set this high if application sends
+        lot of data out of ROM
+    lwip220_memp_n_sys_timeout:
+      name: lwip220_memp_n_sys_timeout
+      permission: read_write
+      type: integer
+      value: '8'
+      default: '8'
+      options: []
+      description: Number of simultaneously active timeouts
+    lwip220_memp_n_tcp_pcb:
+      name: lwip220_memp_n_tcp_pcb
+      permission: read_write
+      type: integer
+      value: '32'
+      default: '32'
+      options: []
+      description: Number of active TCP PCBs. One per active TCP connection
+    lwip220_memp_n_tcp_pcb_listen:
+      name: lwip220_memp_n_tcp_pcb_listen
+      permission: read_write
+      type: integer
+      value: '8'
+      default: '8'
+      options: []
+      description: Number of listening TCP connections
+    lwip220_memp_n_tcp_seg:
+      name: lwip220_memp_n_tcp_seg
+      permission: read_write
+      type: integer
+      value: '256'
+      default: '256'
+      options: []
+      description: Number of simultaneously queued TCP segments
+    lwip220_memp_n_udp_pcb:
+      name: lwip220_memp_n_udp_pcb
+      permission: read_write
+      type: integer
+      value: '4'
+      default: '4'
+      options: []
+      description: Number of active UDP PCBs. One per active UDP connection
+    lwip220_memp_num_api_msg:
+      name: lwip220_memp_num_api_msg
+      permission: read_write
+      type: integer
+      value: '16'
+      default: '16'
+      options: []
+      description: Number of api msg structures (socket mode only)
+    lwip220_memp_num_netbuf:
+      name: lwip220_memp_num_netbuf
+      permission: read_write
+      type: integer
+      value: '8'
+      default: '8'
+      options: []
+      description: Number of struct netbufs (socket mode only)
+    lwip220_memp_num_netconn:
+      name: lwip220_memp_num_netconn
+      permission: read_write
+      type: integer
+      value: '16'
+      default: '16'
+      options: []
+      description: Number of struct netconns (socket mode only)
+    lwip220_memp_num_tcpip_msg:
+      name: lwip220_memp_num_tcpip_msg
+      permission: read_write
+      type: integer
+      value: '64'
+      default: '64'
+      options: []
+      description: Number of tcpip msg structures (socket mode only)
+    lwip220_n_rx_coalesce:
+      name: lwip220_n_rx_coalesce
+      permission: read_write
+      type: integer
+      value: '1'
+      default: '1'
+      options: []
+      description: Setting for RX Interrupt coalescing.
+    lwip220_n_rx_descriptors:
+      name: lwip220_n_rx_descriptors
+      permission: read_write
+      type: integer
+      value: '64'
+      default: '64'
+      options: []
+      description: Number of RX Buffer Descriptors to be used in SDMA mode
+    lwip220_n_tx_coalesce:
+      name: lwip220_n_tx_coalesce
+      permission: read_write
+      type: integer
+      value: '1'
+      default: '1'
+      options: []
+      description: Setting for TX Interrupt coalescing.
+    lwip220_n_tx_descriptors:
+      name: lwip220_n_tx_descriptors
+      permission: read_write
+      type: integer
+      value: '64'
+      default: '64'
+      options: []
+      description: Number of TX Buffer Descriptors to be used in SDMA mode
+    lwip220_netif_debug:
+      name: lwip220_netif_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug network interface layer
+    lwip220_no_sys_no_timers:
+      name: lwip220_no_sys_no_timers
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Drops support for sys_timeout when NO_SYS==1
+    lwip220_pbuf_debug:
+      name: lwip220_pbuf_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug pbuf layer
+    lwip220_pbuf_link_hlen:
+      name: lwip220_pbuf_link_hlen
+      permission: read_write
+      type: integer
+      value: '16'
+      default: '16'
+      options: []
+      description: Number of bytes that should be allocated for a link level header.
+    lwip220_pbuf_pool_bufsize:
+      name: lwip220_pbuf_pool_bufsize
+      permission: read_write
+      type: integer
+      value: '1700'
+      default: '1700'
+      options: []
+      description: Size of each pbuf in pbuf pool.
+    lwip220_pbuf_pool_size:
+      name: lwip220_pbuf_pool_size
+      permission: read_write
+      type: integer
+      value: '256'
+      default: '256'
+      options: []
+      description: Number of buffers in pbuf pool.
+    lwip220_socket_mode_thread_prio:
+      name: lwip220_socket_mode_thread_prio
+      permission: read_write
+      type: integer
+      value: '2'
+      default: '2'
+      options: []
+      description: Priority of threads in socket mode
+    lwip220_stats:
+      name: lwip220_stats
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Turn on lwIP statistics?
+    lwip220_stats_options:
+      name: lwip220_stats_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Turn on lwIP statistics?
+    lwip220_sys_debug:
+      name: lwip220_sys_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug sys arch layer
+    lwip220_tcp:
+      name: lwip220_tcp
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Is TCP required ?
+    lwip220_tcp_debug:
+      name: lwip220_tcp_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug TCP layer
+    lwip220_tcp_keepalive:
+      name: lwip220_tcp_keepalive
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Enable keepalive processing with default interval
+    lwip220_tcp_maxrtx:
+      name: lwip220_tcp_maxrtx
+      permission: read_write
+      type: integer
+      value: '12'
+      default: '12'
+      options: []
+      description: TCP Maximum retransmission value
+    lwip220_tcp_mss:
+      name: lwip220_tcp_mss
+      permission: read_write
+      type: integer
+      value: '1460'
+      default: '1460'
+      options: []
+      description: TCP Maximum segment size (bytes)
+    lwip220_tcp_options:
+      name: lwip220_tcp_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Is TCP required ?
+    lwip220_tcp_queue_ooseq:
+      name: lwip220_tcp_queue_ooseq
+      permission: read_write
+      type: integer
+      value: '1'
+      default: '1'
+      options:
+      - '0'
+      - '1'
+      description: Should TCP queue segments arriving out of order. Set to 0 if your
+        device is low on memory
+    lwip220_tcp_snd_buf:
+      name: lwip220_tcp_snd_buf
+      permission: read_write
+      type: integer
+      value: '8192'
+      default: '8192'
+      options: []
+      description: TCP sender buffer space (bytes)
+    lwip220_tcp_synmaxrtx:
+      name: lwip220_tcp_synmaxrtx
+      permission: read_write
+      type: integer
+      value: '4'
+      default: '4'
+      options: []
+      description: TCP Maximum SYN retransmission value
+    lwip220_tcp_ttl:
+      name: lwip220_tcp_ttl
+      permission: read_write
+      type: integer
+      value: '255'
+      default: '255'
+      options: []
+      description: TCP TTL value
+    lwip220_tcp_wnd:
+      name: lwip220_tcp_wnd
+      permission: read_write
+      type: integer
+      value: '2048'
+      default: '2048'
+      options: []
+      description: TCP Window (bytes)
+    lwip220_tcpip_mbox_size:
+      name: lwip220_tcpip_mbox_size
+      permission: read_write
+      type: integer
+      value: '200'
+      default: '200'
+      options: []
+      description: Size of TCPIP mbox queue.
+    lwip220_temac_emac_number:
+      name: lwip220_temac_emac_number
+      permission: read_write
+      type: integer
+      value: '0'
+      default: '0'
+      options: []
+      description: Zynq Ethernet Interface number
+    lwip220_temac_phy_link_speed:
+      name: lwip220_temac_phy_link_speed
+      permission: read_write
+      type: string
+      value: CONFIG_LINKSPEED_AUTODETECT
+      default: CONFIG_LINKSPEED_AUTODETECT
+      options:
+      - CONFIG_LINKSPEED10
+      - CONFIG_LINKSPEED100
+      - CONFIG_LINKSPEED1000
+      - CONFIG_LINKSPEED_AUTODETECT
+      description: link speed as negotiated by the PHY
+    lwip220_temac_tcp_ip_rx_checksum_offload:
+      name: lwip220_temac_tcp_ip_rx_checksum_offload
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Offload TCP and IP Receive checksum calculation (hardware support
+        required)
+    lwip220_temac_tcp_ip_tx_checksum_offload:
+      name: lwip220_temac_tcp_ip_tx_checksum_offload
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Offload TCP and IP Transmit checksum calculation (hardware support
+        required)
+    lwip220_temac_tcp_rx_checksum_offload:
+      name: lwip220_temac_tcp_rx_checksum_offload
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Offload TCP Receive checksum calculation (hardware support required)
+    lwip220_temac_tcp_tx_checksum_offload:
+      name: lwip220_temac_tcp_tx_checksum_offload
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Offload TCP Transmit checksum calculation (hardware support required)
+    lwip220_temac_use_jumbo_frames:
+      name: lwip220_temac_use_jumbo_frames
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: use jumbo frames
+    lwip220_udp:
+      name: lwip220_udp
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: Is UDP required
+    lwip220_udp_block_tx:
+      name: lwip220_udp_block_tx
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Application sending a UDP packet blocks till the pkt is txed
+    lwip220_udp_debug:
+      name: lwip220_udp_debug
+      permission: read_write
+      type: boolean
+      value: 'false'
+      default: 'false'
+      options:
+      - 'true'
+      - 'false'
+      description: Debug UDP layer
+    lwip220_udp_options:
+      name: lwip220_udp_options
+      permission: read_write
+      type: boolean
+      value: 'true'
+      default: 'true'
+      options:
+      - 'true'
+      - 'false'
+      description: UDP Options
+    lwip220_udp_ttl:
+      name: lwip220_udp_ttl
+      permission: read_write
+      type: integer
+      value: '255'
+      default: '255'
+      options: []
+      description: UDP TTL value

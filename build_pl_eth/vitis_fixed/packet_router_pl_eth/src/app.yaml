@@ -1,0 +1,4 @@
+domain_path: C:/GIT/vek_385_eth/build_pl_eth/vitis_fixed/vek385_pl_eth_platform/export/vek385_pl_eth_platform/sw/standalone_cortexa78_0
+app_src_dir: C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_apps\empty_application
+template: empty_application
+lang: c

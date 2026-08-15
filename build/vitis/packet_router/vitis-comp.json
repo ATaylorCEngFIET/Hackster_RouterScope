@@ -1,0 +1,18 @@
+{
+  "name": "packet_router",
+  "type": "HOST",
+  "platform": "vek385_router_platform",
+  "domain": "standalone_cortexa78_0",
+  "cpuInstance": "cortexa78_0",
+  "cpuType": "cortex-a78",
+  "os": "standalone",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "standalone_cortexa78_0",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED",
+  "template": "empty_application",
+  "templateFlow": "VITIS"
+}

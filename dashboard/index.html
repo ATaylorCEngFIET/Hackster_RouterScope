@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteScope - VEK385 Packet Lab</title>
+  <meta name="description" content="Live packet routing and performance telemetry for the AMD VEK385 demonstration.">
+  <meta property="og:title" content="RouteScope - VEK385 Packet Routing Lab">
+  <meta property="og:description" content="Live packet routes, offered throughput, packet-rate, and elapsed-time telemetry.">
+  <meta property="og:image" content="/public/og.png">
+  <style>
+    :root {
+      --ink:#eaf6fb;--muted:#8da9b8;--muted2:#66818f;--line:rgba(143,185,205,.14);
+      --bright:rgba(143,205,229,.25);--cyan:#19d8ff;--green:#6ce5a3;
+      --violet:#a989ff;--amber:#ffbd5b;--rose:#ff6f91;
+      --sans:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+      --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace
+    }
+    *{box-sizing:border-box}
+    html{background:#061018;color-scheme:dark}
+    body{margin:0;min-width:320px;color:var(--ink);font-family:var(--sans);
+      background:radial-gradient(circle at 74% 4%,rgba(20,112,143,.19),transparent 30rem),
+      radial-gradient(circle at 12% 34%,rgba(31,83,106,.12),transparent 34rem),
+      linear-gradient(180deg,#07141d 0%,#061018 58%,#050d13 100%)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;
+      background-image:linear-gradient(rgba(124,182,205,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(124,182,205,.045) 1px,transparent 1px);
+      background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 84%)}
+    button,input,select{font:inherit}.shell{position:relative;width:min(1540px,calc(100% - 48px));margin:auto;padding-bottom:34px}
+    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand,.topright,.heading,.route-top,.identity-row,.toggle{display:flex;align-items:center}
+    .brand{gap:13px}.mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(25,216,255,.48);
+      border-radius:11px;background:linear-gradient(145deg,rgba(25,216,255,.17),rgba(25,216,255,.035));
+      box-shadow:inset 0 0 20px rgba(25,216,255,.06),0 0 22px rgba(25,216,255,.08)}
+    .mark span{color:var(--cyan);font-size:21px;font-weight:800;transform:skew(-8deg)}
+    .eyebrow,.kicker,.node-tag,.route-index,.metric-label{color:var(--muted2);font:600 10px/1.2 var(--mono);
+      letter-spacing:.16em;text-transform:uppercase}.brand h1{margin:2px 0 0;font-size:20px;letter-spacing:-.02em}
+    .topright{gap:10px}.pill{height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;color:var(--muted);
+      border:1px solid var(--line);border-radius:999px;background:rgba(7,20,29,.62);
+      font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(108,229,163,.76)}
+    .run-idle .dot{background:var(--muted2);box-shadow:none}.run-complete .dot{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+    .run-error .dot{background:var(--rose);box-shadow:0 0 9px var(--rose)}.run-stopping .dot{background:var(--amber)}
+    .hero{min-height:252px;display:grid;grid-template-columns:1fr 360px;align-items:center;gap:72px}
+    .hero h2{margin:12px 0 14px;font-size:clamp(38px,4.4vw,68px);line-height:.95;letter-spacing:-.052em;font-weight:680}
+    .hero h2 span{color:var(--cyan);text-shadow:0 0 28px rgba(25,216,255,.16)}
+    .hero p{max-width:680px;margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+    .identity{border-left:1px solid var(--bright);padding-left:24px}.identity-row{justify-content:space-between;min-height:34px;
+      gap:18px;border-bottom:1px solid rgba(140,180,199,.08)}.identity-row span{color:var(--muted2);font:10px var(--mono);
+      text-transform:uppercase;letter-spacing:.12em}.identity-row strong{font:600 12px var(--mono);color:#cbe7f1;text-align:right}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+    .metric,.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,34,46,.86),rgba(8,23,32,.82));
+      box-shadow:inset 0 1px rgba(255,255,255,.02),0 18px 50px rgba(0,0,0,.13)}
+    .metric{min-height:122px;padding:20px 21px;border-radius:12px;position:relative;overflow:hidden}
+    .metric:first-child:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+    .metric-value{margin-top:10px;color:#f1fbff;font:650 28px/1 var(--mono);letter-spacing:-.04em}
+    .metric-value small{color:var(--muted);font-size:12px}.metric-detail{margin-top:12px;color:var(--muted2);font:10px/1.4 var(--mono)}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:12px}.panel{border-radius:14px}
+    .route-panel,.controls,.chart-panel,.log-panel{padding:22px}.controls{background:linear-gradient(165deg,rgba(14,39,52,.96),rgba(8,23,32,.94))}
+    .heading{justify-content:space-between;gap:16px;margin-bottom:18px}.heading h3{margin:4px 0 0;font-size:17px;letter-spacing:-.02em}
+    .legend{display:flex;align-items:center;gap:8px;color:var(--muted2);font:10px var(--mono)}.legend i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+    .pipeline{display:grid;grid-template-columns:150px 1fr 170px 1fr;align-items:center;margin:14px 4% 18px}
+    .node{min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:13px 16px;
+      border:1px solid var(--bright);border-radius:10px;background:rgba(7,23,32,.8)}
+    .node strong{font-size:14px}.node small{color:var(--muted2);font:10px var(--mono)}.node.router{border-color:rgba(25,216,255,.35)}
+    .link{height:1px;position:relative;background:linear-gradient(90deg,rgba(25,216,255,.25),rgba(25,216,255,.6),rgba(25,216,255,.2))}
+    .traveller{display:none;position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#c8f7ff;box-shadow:0 0 11px 3px rgba(25,216,255,.65)}
+    .pipeline.live .traveller{display:block;animation:travel 1.3s linear infinite}.pipeline.live .link:last-child .traveller{animation-delay:.65s}
+    @keyframes travel{from{left:0;opacity:0}12%{opacity:1}88%{opacity:1}to{left:calc(100% - 7px);opacity:0}}
+    .route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.route-card{position:relative;overflow:hidden;
+      min-height:184px;padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(5,18,26,.68);
+      transition:border-color .18s,transform .18s,box-shadow .18s}.route-card:before{content:"";position:absolute;inset:0;opacity:.04;
+      background:radial-gradient(circle at 15% 0,currentColor,transparent 52%)}.cyan{color:var(--cyan)}.violet{color:var(--violet)}
+    .amber{color:var(--amber)}.rose{color:var(--rose)}.route-card.active{transform:translateY(-2px);border-color:currentColor;box-shadow:0 0 24px color-mix(in srgb,currentColor 14%,transparent)}
+    .route-top{position:relative;gap:8px}.badge{width:28px;height:28px;display:grid;place-items:center;border:1px solid currentColor;
+      border-radius:8px;background:color-mix(in srgb,currentColor 10%,transparent);font:700 10px var(--mono)}
+    .route-index{flex:1}.pulse{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.28}.active .pulse{opacity:1;box-shadow:0 0 9px currentColor}
+    .route-card h4{position:relative;margin:16px 0 4px;color:var(--ink);font-size:14px}.route-card p{position:relative;height:28px;margin:0;color:var(--muted2);font:9px/1.45 var(--mono)}
+    .route-stats{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.route-stats span{display:block;color:var(--muted2);font:9px var(--mono)}
+    .route-stats strong{display:block;margin-top:3px;color:#d9eff7;font:600 12px var(--mono)}.route-stats small{color:var(--muted2);font-size:8px}
+    .bar{position:absolute;left:14px;right:14px;bottom:11px;height:2px;background:rgba(120,160,180,.1)}.bar i{display:block;height:100%;background:currentColor;box-shadow:0 0 8px currentColor;transition:width .25s}
+    form{display:flex;flex-direction:column;gap:13px}.field-label,.controls label>span{display:block;margin-bottom:7px;color:var(--muted);
+      font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em}.controls label>span b{float:right;color:var(--cyan);font-weight:500}
+    .engines{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border:1px solid var(--line);border-radius:10px;background:rgba(4,16,23,.65)}
+    .engines button{padding:9px 11px;text-align:left;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted2);cursor:pointer}
+    .engines span,.engines small{display:block}.engines span{color:#b8d1dc;font-size:12px;font-weight:650}.engines small{margin-top:2px;font:9px var(--mono)}
+    .engines .selected{border-color:rgba(25,216,255,.27);background:rgba(25,216,255,.12)}.engines .selected span{color:var(--cyan)}
+    .engines button:disabled{opacity:.4;cursor:not-allowed}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.address{grid-template-columns:1.7fr .7fr}
+    input,select{width:100%;height:38px;padding:0 11px;color:#d8edf6;border:1px solid var(--line);border-radius:8px;outline:none;background:rgba(4,15,22,.72);font:11px var(--mono)}
+    input:focus,select:focus{border-color:rgba(25,216,255,.48);box-shadow:0 0 0 3px rgba(25,216,255,.06)}input:disabled,select:disabled{opacity:.55}
+    input[type=range]{height:22px;padding:0;accent-color:var(--cyan);border:0;background:transparent}.toggle{position:relative;justify-content:space-between;gap:18px;cursor:pointer;padding:4px 0}
+    .toggle>span{flex:1;margin:0!important;text-transform:none!important;letter-spacing:0!important}.toggle strong,.toggle small{display:block}.toggle strong{color:#c4dbe4;font-size:11px}
+    .toggle small{margin-top:3px;color:var(--muted2);font:9px var(--mono)}.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+    .toggle i{width:38px;height:21px;position:relative;border:1px solid var(--bright);border-radius:20px;background:rgba(4,15,22,.8)}
+    .toggle i:after{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:var(--muted2);transition:.18s}
+    .toggle input:checked+i{border-color:rgba(25,216,255,.5);background:rgba(25,216,255,.12)}.toggle input:checked+i:after{left:20px;background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+    .primary{height:43px;margin-top:2px;border:0;border-radius:9px;color:#031117;background:linear-gradient(135deg,#4fe4ff,#1cc8ec);font-size:12px;font-weight:750;cursor:pointer}
+    .primary.stop{color:#fff;background:linear-gradient(135deg,#ff7896,#d5486a)}.primary:disabled{filter:grayscale(.6);opacity:.45;cursor:not-allowed}
+    .telemetry{display:grid;grid-template-columns:.9fr 1.1fr;gap:12px;margin-top:12px}.chart-panel,.log-panel{min-width:0;height:336px}
+    .chart-now{text-align:right}.chart-now strong,.chart-now span{display:block}.chart-now strong{color:var(--cyan);font:650 19px var(--mono)}.chart-now span{color:var(--muted2);font:8px var(--mono)}
+    canvas{display:block;width:100%;height:172px}.comparison{display:grid;gap:7px;margin-top:7px}.compare-row{display:grid;grid-template-columns:105px 1fr 80px;align-items:center;gap:10px;color:var(--muted2);font:9px var(--mono)}
+    .compare-row>div{height:3px;background:rgba(120,160,180,.1)}.compare-row i{display:block;height:100%;background:var(--cyan)}.compare-row:nth-child(2) i{background:var(--green)}
+    .compare-row strong{text-align:right;color:#bcd5df;font-weight:500}.export{color:var(--cyan);font:10px var(--mono);text-decoration:none}.export.disabled{color:var(--muted2);pointer-events:none}
+    .console{height:242px;overflow:auto;padding:11px 12px;border:1px solid rgba(130,175,195,.1);border-radius:8px;background:rgba(2,10,15,.65);scrollbar-width:thin}
+    .log{display:grid;grid-template-columns:86px 58px auto 1fr;align-items:baseline;gap:8px;min-width:620px;padding:4px 0;color:#9eb8c4;font:9px/1.35 var(--mono);border-bottom:1px solid rgba(130,175,195,.045)}
+    .log time{color:#4f6f7e}.start .level,.complete .level{color:var(--green)}.warn .level{color:var(--amber)}.error .level{color:var(--rose)}.route .level{color:var(--cyan)}.route-tag{padding:1px 4px;border:1px solid currentColor;border-radius:3px}
+    .empty{padding:22px 4px;color:var(--muted2);font:10px var(--mono)}footer{min-height:60px;display:flex;justify-content:space-between;align-items:center;color:#46616e;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    @media(max-width:1180px){.workspace{grid-template-columns:1fr}.route-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:820px){.shell{width:min(100% - 24px,720px)}.bridge-pill{display:none}.hero{grid-template-columns:1fr;gap:24px;padding:44px 0 34px}.metrics{grid-template-columns:1fr 1fr}.telemetry{grid-template-columns:1fr}.chart-panel,.log-panel{height:auto;min-height:320px}}
+    @media(max-width:560px){.hero h2{font-size:41px}.identity,.metrics,.route-grid,.form-row{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 22px 1fr}.pipeline .link:last-child{display:none}.route-panel,.controls,.chart-panel,.log-panel{padding:17px}footer{flex-direction:column;justify-content:center;align-items:flex-start}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="mark"><span>V</span></div><div><div class="eyebrow">AMD VEK385 &middot; LIVE PACKET LAB</div><h1>RouteScope</h1></div></div>
+    <div class="topright"><div class="pill bridge-pill"><span class="dot"></span>Bridge online</div><div id="run-pill" class="pill run-idle"><span class="dot"></span><span id="run-label">Ready</span></div></div>
+  </header>
+  <section class="hero">
+    <div><div class="kicker">PL ETHERNET &middot; SOFTWARE POLICY &middot; PL DESTINATION</div><h2>See every packet<br><span>choose its path.</span></h2>
+      <p>Live telemetry from PL GEM0/J53B through AXI 1G Ethernet, AXI DMA, and standalone lwIP on Cortex-A78, with native WinSock load generation when packet rate matters.</p></div>
+    <div class="identity">
+      <div class="identity-row"><span>Target</span><strong id="identity-target">192.168.10.10:5001</strong></div>
+      <div class="identity-row"><span>Engine</span><strong id="identity-engine">Python socket</strong></div>
+      <div class="identity-row"><span>Elapsed</span><strong id="identity-elapsed">0.00 s</strong></div>
+      <div class="identity-row"><span>Session</span><strong id="identity-session">Not started</strong></div>
+    </div>
+  </section>
+  <section class="metrics">
+    <article class="metric"><div id="metric-rate-label" class="metric-label">Offered throughput</div><div class="metric-value"><span id="metric-rate">0.00</span> <small>Mbit/s</small></div><div id="metric-bytes" class="metric-detail">0 payload bytes</div></article>
+    <article class="metric"><div class="metric-label">Packets sent</div><div id="metric-sent" class="metric-value">0</div><div id="metric-configured" class="metric-detail">1,000 configured</div></article>
+    <article class="metric"><div class="metric-label">Packet rate</div><div class="metric-value"><span id="metric-pps">0</span> <small>packets/s</small></div><div id="metric-payload" class="metric-detail">1024-byte payload</div></article>
+    <article class="metric"><div class="metric-label">Elapsed</div><div class="metric-value"><span id="metric-elapsed">0.00</span> <small>s</small></div><div id="metric-elapsed-detail" class="metric-detail">Transmit burst duration</div></article>
+  </section>
+  <section class="workspace">
+    <section class="panel route-panel">
+      <div class="heading"><div><div class="kicker">LIVE DATA PATH</div><h3>Routing fabric</h3></div><div class="legend"><i></i>packet activity</div></div>
+      <div id="pipeline" class="pipeline">
+        <div class="node"><span class="node-tag">INGRESS</span><strong>PL GEM0</strong><small>J53B &middot; AXI DMA</small></div><div class="link"><span class="traveller"></span></div>
+        <div class="node router"><span class="node-tag">POLICY</span><strong>A78 + lwIP</strong><small>UDP 5001</small></div><div class="link"><span class="traveller"></span></div>
+      </div>
+      <div class="route-grid">
+        <article class="route-card cyan" data-route="0"><div class="route-top"><div class="badge">PL</div><div class="route-index">ROUTE 0</div><span class="pulse"></span></div><h4>PL BRAM</h4><p>FPD AXI to 8 KiB BRAM</p><div class="route-stats"><div><span>Packets</span><strong class="packets">0</strong></div><div><span>Rate</span><strong><b class="rate">0.00</b> <small>Mbit/s</small></strong></div></div><div class="bar"><i></i></div></article>
+        <article class="route-card violet" data-route="1"><div class="route-top"><div class="badge">XR</div><div class="route-index">ROUTE 1</div><span class="pulse"></span></div><h4>LPDDR5X</h4><p>NoC to XRAM ring buffer</p><div class="route-stats"><div><span>Packets</span><strong class="packets">0</strong></div><div><span>Rate</span><strong><b class="rate">0.00</b> <small>Mbit/s</small></strong></div></div><div class="bar"><i></i></div></article>
+        <article class="route-card amber" data-route="2"><div class="route-top"><div class="badge">SW</div><div class="route-index">ROUTE 2</div><span class="pulse"></span></div><h4>Software CRC</h4><p>A78 buffer to CRC-32</p><div class="route-stats"><div><span>Packets</span><strong class="packets">0</strong></div><div><span>Rate</span><strong><b class="rate">0.00</b> <small>Mbit/s</small></strong></div></div><div class="bar"><i></i></div></article>
+        <article class="route-card rose" data-route="3"><div class="route-top"><div class="badge">DR</div><div class="route-index">ROUTE 3</div><span class="pulse"></span></div><h4>Drop sink</h4><p>Validate, count and discard</p><div class="route-stats"><div><span>Packets</span><strong class="packets">0</strong></div><div><span>Rate</span><strong><b class="rate">0.00</b> <small>Mbit/s</small></strong></div></div><div class="bar"><i></i></div></article>
+      </div>
+    </section>
+    <aside class="panel controls">
+      <div class="heading"><div><div class="kicker">TEST CONTROL</div><h3>Traffic profile</h3></div></div>
+      <form id="test-form">
+        <label class="field-label">Traffic engine</label>
+        <div class="engines"><button type="button" data-engine="python" class="selected"><span>Python</span><small>Portable</small></button><button id="winsock-button" type="button" data-engine="winsock"><span>WinSock</span><small>High rate</small></button></div>
+        <div class="form-row address"><label><span>Board address</span><input id="address" value="192.168.10.10"></label><label><span>Port</span><input id="port" type="number" min="1" max="65535" value="5001"></label></div>
+        <label><span>Route policy</span><select id="route"><option value="round-robin">Round-robin / all routes</option><option value="0">Route 0 / PL BRAM</option><option value="1">Route 1 / LPDDR5X</option><option value="2">Route 2 / Software CRC</option><option value="3">Route 3 / Drop sink</option></select></label>
+        <div class="form-row"><label><span>Payload bytes</span><input id="payload" type="number" min="0" max="1440" value="1024"></label><label><span>Packet count</span><input id="count" type="number" min="1" max="10000000" value="1000"></label></div>
+        <label><span>Target payload rate <b id="rate-label">10 Mbit/s</b></span><input id="target-rate" type="range" min="0" max="1000" step="5" value="10"></label>
+        <button id="run-button" class="primary" type="submit">Start packet run</button>
+      </form>
+    </aside>
+  </section>
+  <section class="telemetry">
+    <article class="panel chart-panel"><div class="heading"><div><div class="kicker">ROLLING 90 SAMPLES</div><h3 id="chart-title">Offered throughput</h3></div><div class="chart-now"><strong id="chart-rate">0.00</strong><span>Mbit/s now</span></div></div><canvas id="chart"></canvas>
+      <div class="comparison"><div class="compare-row"><span>Python socket</span><div><i id="python-bar"></i></div><strong id="python-result">No run</strong></div><div class="compare-row"><span>Native WinSock</span><div><i id="winsock-bar"></i></div><strong id="winsock-result">No run</strong></div></div></article>
+    <article class="panel log-panel"><div class="heading"><div><div class="kicker">SESSION EVENT STREAM</div><h3>Route log</h3></div><a id="export-link" class="export disabled" href="/api/log">Export JSONL</a></div><div id="console" class="console"><div class="empty">Start a packet run to record route activity.</div></div></article>
+  </section>
+  <footer><span>VEK385 PACKET ROUTING DEMONSTRATOR</span><span>Standalone A78 &middot; AMD lwIP raw API &middot; AXI 1G Ethernet &middot; PL GEM0/J53B</span></footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var engine="python",lastLogCount=-1,currentState=null;
+  var byId=function(id){return document.getElementById(id)};
+  var fmt=function(value){return new Intl.NumberFormat("en-GB").format(value||0)};
+  var rate=function(value){value=Number(value)||0;return value>=100?value.toFixed(1):value.toFixed(2)};
+  document.querySelectorAll("[data-engine]").forEach(function(button){
+    button.addEventListener("click",function(){if(currentState&&currentState.status==="running")return;engine=button.dataset.engine;
+      document.querySelectorAll("[data-engine]").forEach(function(item){item.classList.toggle("selected",item.dataset.engine===engine)})})
+  });
+  byId("target-rate").addEventListener("input",function(){byId("rate-label").textContent=this.value==="0"?"Maximum":this.value+" Mbit/s"});
+  byId("test-form").addEventListener("submit",async function(event){event.preventDefault();
+    if(currentState&&(currentState.status==="running"||currentState.status==="stopping")){await fetch("/api/stop",{method:"POST"});return}
+    var payload={engine:engine,address:byId("address").value,port:Number(byId("port").value),route:byId("route").value,
+      payloadBytes:Number(byId("payload").value),count:Number(byId("count").value),rateMbps:Number(byId("target-rate").value),echo:true};
+    var response=await fetch("/api/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    if(!response.ok)alert(await response.text())
+  });
+  function render(state){
+    currentState=state;var running=state.status==="running"||state.status==="stopping",statusLabel={idle:"Ready",running:"Live",stopping:"Stopping",complete:"Complete",error:"Attention"}[state.status];
+    var packetsPerSecond=state.elapsedSeconds?state.totals.sent/state.elapsedSeconds:0;
+    byId("run-pill").className="pill run-"+state.status;byId("run-label").textContent=statusLabel;
+    byId("pipeline").classList.toggle("live",running);byId("identity-target").textContent=state.target.address+":"+state.target.port;
+    byId("identity-engine").textContent=state.engine==="winsock"?"Native WinSock":"Python socket";byId("identity-elapsed").textContent=state.elapsedSeconds.toFixed(2)+" s";
+    byId("identity-session").textContent=state.sessionLog?"Recording":"Not started";byId("metric-rate").textContent=rate(state.totals.mbps);
+    byId("metric-bytes").textContent=fmt(state.totals.bytes)+" payload bytes";byId("metric-sent").textContent=fmt(state.totals.sent);
+    byId("metric-configured").textContent=fmt(state.config.count)+" configured";byId("metric-pps").textContent=fmt(Math.round(packetsPerSecond));
+    byId("metric-payload").textContent=fmt(state.config.payloadBytes)+"-byte payload";byId("metric-elapsed").textContent=state.elapsedSeconds.toFixed(2);
+    byId("chart-rate").textContent=rate(state.totals.mbps);byId("run-button").textContent=running?"Stop test":"Start packet run";byId("run-button").className=running?"primary stop":"primary";
+    document.querySelectorAll("input,select,.engines button").forEach(function(item){item.disabled=running});
+    byId("winsock-button").disabled=running||!state.nativeAvailable;byId("export-link").className=state.sessionLog?"export":"export disabled";
+    state.routes.forEach(function(routeState){var card=document.querySelector("[data-route='"+routeState.id+"']");
+      card.querySelector(".packets").textContent=fmt(routeState.sent);card.querySelector(".rate").textContent=rate(routeState.mbps);
+      card.classList.toggle("active",Date.now()-routeState.lastActivityMs<900);card.querySelector(".bar i").style.width=routeState.sent?"100%":"0%"});
+    renderLogs(state.logs);drawChart(state.history);renderResults(state.lastResults)
+  }
+  function renderLogs(logs){if(logs.length===lastLogCount)return;lastLogCount=logs.length;var consoleBox=byId("console");consoleBox.textContent="";
+    if(!logs.length){var empty=document.createElement("div");empty.className="empty";empty.textContent="Start a packet run to record route activity.";consoleBox.appendChild(empty);return}
+    logs.forEach(function(entry){var row=document.createElement("div");row.className="log "+entry.level;var time=document.createElement("time");time.textContent=entry.timestamp.slice(11,23);
+      var level=document.createElement("span");level.className="level";level.textContent=entry.level.toUpperCase();row.append(time,level);
+      if(entry.route!==undefined){var tag=document.createElement("span");tag.className="route-tag "+["cyan","violet","amber","rose"][entry.route];tag.textContent="R"+entry.route;row.appendChild(tag)}
+      var message=document.createElement("span");message.textContent=entry.message;row.appendChild(message);consoleBox.appendChild(row)});consoleBox.scrollTop=consoleBox.scrollHeight}
+  function renderResults(results){var py=results.python,ws=results.winsock,value=function(item){return item?(item.offeredMbps===undefined?item.mbps:item.offeredMbps):0},max=Math.max(1,value(py),value(ws));
+    byId("python-result").textContent=py?rate(value(py))+" Mbit/s":"No run";byId("winsock-result").textContent=ws?rate(value(ws))+" Mbit/s":"No run";
+    byId("python-bar").style.width=(py?value(py)/max*100:0)+"%";byId("winsock-bar").style.width=(ws?value(ws)/max*100:0)+"%"}
+  function drawChart(history){var canvas=byId("chart"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.max(1,rect.width*dpr);canvas.height=Math.max(1,rect.height*dpr);
+    var ctx=canvas.getContext("2d"),w=rect.width,h=rect.height,pad=14;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(137,170,190,.12)";
+    for(var i=0;i<=4;i++){var y=pad+(h-pad*2)*i/4;ctx.beginPath();ctx.moveTo(8,y);ctx.lineTo(w-8,y);ctx.stroke()}
+    var points=history.slice(-90);if(points.length<2){ctx.fillStyle="rgba(179,201,214,.52)";ctx.font="12px Consolas";ctx.fillText("Awaiting traffic samples",14,h/2);return}
+    var max=Math.max.apply(null,points.map(function(p){return p.mbps||0}).concat([1]))*1.15,coords=points.map(function(p,index){return{x:8+index/(points.length-1)*(w-16),y:pad+(h-pad*2)*(1-(p.mbps||0)/max)}});
+    var gradient=ctx.createLinearGradient(0,pad,0,h-pad);gradient.addColorStop(0,"rgba(23,214,255,.34)");gradient.addColorStop(1,"rgba(23,214,255,0)");
+    ctx.beginPath();coords.forEach(function(p,index){if(index)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.lineTo(coords[coords.length-1].x,h-pad);ctx.lineTo(coords[0].x,h-pad);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
+    ctx.beginPath();coords.forEach(function(p,index){if(index)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.strokeStyle="#19d8ff";ctx.lineWidth=2;ctx.shadowColor="#19d8ff";ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0}
+  async function poll(){try{var response=await fetch("/api/state",{cache:"no-store"});if(response.ok)render(await response.json())}catch(error){byId("run-label").textContent="Bridge offline"}}
+  poll();setInterval(poll,250);window.addEventListener("resize",function(){if(currentState)drawChart(currentState.history)})
+})();
+</script>
+</body>
+</html>

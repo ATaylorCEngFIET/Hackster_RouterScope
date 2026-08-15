@@ -1,0 +1,25 @@
+/* Combined VEK385 hardware and standalone packet-router boot image. */
+new_bif:
+{
+    image
+    {
+        {
+            type=bootimage
+            file=build/vek385_packet_router_boot.pdi
+        }
+    }
+
+    image
+    {
+        {
+            type=bootimage
+            file=build/vek385_packet_router_pld.pdi
+        }
+    }
+
+    image
+    {
+        name=default_subsys, id=0x1c000000
+        { core=a78-0, file=build/vitis/packet_router/build/packet_router.elf }
+    }
+}

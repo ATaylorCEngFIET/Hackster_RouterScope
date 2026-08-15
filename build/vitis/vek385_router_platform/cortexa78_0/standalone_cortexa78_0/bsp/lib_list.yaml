@@ -1,0 +1,457 @@
+cortexa78_0:
+  standalone:
+    lwip220:
+      description: lwip220 library lwIP (light weight IP) is an open source TCP/IP stack configured for AMD hard and soft Ethernet MACs.
+      depends_libs: []
+      path:
+      - C:\GIT\vek_385_eth\build\local_embeddedsw\sw_services\lwip220_v1_4
+      examples:
+        lwip_example_igmp_main.c:
+        - lwip_example_igmp_app.c
+        - lwip_example_igmp_app.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        lwip_example_tftpclient_main.c:
+        - lwip_example_tftp_client.c
+        - lwip_example_tftpclient_common.h
+        - lwip_example_tftp_platform_fs.c
+        - lwip_example_tftp_platform_fs.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        lwip_example_tftpserver_main.c:
+        - lwip_example_tftp_server.c
+        - lwip_example_tftpserver_common.h
+        - lwip_example_tftp_platform_fs.c
+        - lwip_example_tftp_platform_fs.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        lwip_example_ws_main.c:
+        - lwip_example_webserver.c
+        - lwip_example_webserver.h
+        - lwip_example_web_utils.c
+        - lwip_example_ws_http_response.c
+        - lwip_example_ws_platform_fs.c
+        - lwip_example_tftp_platform_fs.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        freertos_lwip_example_igmp_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_igmp_app.c
+        - freertos_lwip_example_igmp_app.h
+        freertos_lwip_example_tftpclient_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_tftp_platform_fs.c
+        - freertos_lwip_example_tftp_platform_fs.h
+        - freertos_lwip_example_tftp_client.c
+        - freertos_lwip_example_tftpclient_common.h
+        freertos_lwip_example_tftpserver_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_tftp_platform_fs.c
+        - freertos_lwip_example_tftp_platform_fs.h
+        - freertos_lwip_example_tftp_server.c
+        - freertos_lwip_example_tftpserver_common.h
+        freertos_lwip_example_ws_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_ws_platform_fs.c
+        - freertos_lwip_example_web_utils.c
+        - freertos_lwip_example_ws_http_response.c
+        - freertos_lwip_example_webserver.c
+        - freertos_lwip_example_webserver.h
+    aiebaremetal:
+      description: aiebaremetal library provides APIs for running graph based application on AI Engine.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\aiebaremetal_v1_0
+      examples: {}
+    xilasu:
+      description: Xilinx Application Security Unit Library
+      depends_libs:
+      - xilmailbox
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilasu
+      examples:
+        xasu_aes_example.c: []
+        xasu_ecc_example.c: []
+        xasu_rsa_example.c: []
+        xasu_sha2_example.c: []
+        xasu_sha3_example.c: []
+        xasu_ecdh_example.c: []
+        xasu_hmac_example.c: []
+        xasu_kdf_example.c: []
+        xasu_trng_example.c: []
+        xasu_ecies_example.c: []
+        xasu_keywrap_example.c: []
+        xasu_ocp_example.c: []
+        xasu_ocp_ude_example.c: []
+        xasu_ude_keys_enc_example.c:
+        - xasu_ude_keys_enc_input_example.h
+        xasu_lms_example.c: []
+        xasu_multi_crypto_example.c: []
+    xilffs:
+      description: Generic Fat File System Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilffs_v5_6
+      examples:
+        xilffs_polled_example.c: []
+        xilffs_polled_ufs_example.c: []
+    xilfpga:
+      description: XilFPGA library provides an interface to the Linux or bare-metal users for configuring the PL over PCAP from PS.
+      depends_libs:
+      - xilsecure
+      - xilmailbox
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilfpga_v6_10
+      examples:
+        xfpga_partialbitstream_load_example.c: []
+    xilloader:
+      description: Xilinx Versal Platform Loader Library.
+      depends_libs:
+      - xilplmi
+      - xilsecure
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilloader_v2_4
+      examples:
+        xilloader_image_store_pdi_client_example.c: []
+        xilloader_add_pdi_to_image_store_client_example.c: []
+        xilloader_remove_pdi_from_image_store_client_example.c: []
+        xilloader_extract_metaheader_client_example.c: []
+        xilloader_get_atf_handoff_params_client_example.c: []
+        xilloader_get_image_info_client_example.c: []
+        xilloader_get_image_info_list_client_example.c: []
+        xilloader_load_image_client_example.c: []
+        xilloader_load_pdi_client_example.c: []
+        xilloader_update_multiboot_client_example.c: []
+        xilloader_cfi_selective_readback_example.c: []
+        xilloader_configure_jtag_status_client_example.c: []
+        xilloader_read_ddr_crypto_perf_counters_client_example.c: []
+        xilloader_validate_pdi_auth_example.c: []
+        xilloader_get_opt_data_example.c: []
+    xilmailbox:
+      description: Xilinx IPI Mailbox Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilmailbox_v1_13
+      examples:
+        xilmailbox_example.c: []
+    xilnvm:
+      description: Xilinx NVM Library provides interface to accessing eFUSE and BBRAM.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilnvm_v3_7
+      examples:
+        xilnvm_bbram_versal_client_example.c: []
+        xilnvm_efuse_versal_net_client_example.c:
+        - xilnvm_efuse_versal_net_input.h
+        xilnvm_bbram_config_limiter_client_example.c: []
+    xilocp:
+      description: Xilinx Open Compute Platform(OCP) support Library. Supported for Versal Net, Versal_2VE_2VM.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilocp_v1_7
+      examples:
+        xilocp_client_pcr_example.c: []
+    xilplmi:
+      description: Xilinx Versal Platform Loader and Manager Interface Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilplmi_v2_4
+      examples:
+        xplmi_event_logging_client_example.c: []
+        xplmi_get_board_client_example.c: []
+        xplmi_get_device_id_client_example.c: []
+        xplmi_tamper_trigger_client_example.c: []
+        xplmi_glitch_detector_example.c: []
+        xplmi_usermodule_example.c: []
+        xilplmi_in_place_plm_update_client_example.c: []
+        xilplmi_in_place_asu_update_client_example.c: []
+    xilpm_ng:
+      description: Platform Management API Library for Versal_2VE_2VM.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilpm_ng
+      examples: {}
+    xilpuf:
+      description: Xilinx PUF Library provides interface for registration and regeneration.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilpuf_v2_7
+      examples:
+        xilpuf_enc_dec_data_client_example.c: []
+        xilpuf_client_example.c:
+        - xilpuf_example.h
+        xilpuf_versal_net_example.c:
+        - xilpuf_versal_net_example.h
+    xilsecure:
+      description: Xilinx Secure Library provides interface to AES, RSA and SHA hardware engines on ZynqMP Soc and Versal.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilsecure_v5_7
+      examples:
+        xilsecure_versal_aes_client_example.c: []
+        xilsecure_versal_ecdsa_client_example.c: []
+        xilsecure_versal_net_trng_client_example.c: []
+        xilsecure_versal_net_ecdh_client_example.c: []
+        xilsecure_versal_rsa_client_example.c: []
+        xilsecure_versal_2ve_2vm_sha_client_example.c: []
+    xilsem:
+      description: Xilinx Versal Soft Error Mitigation Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilsem_v1_13
+      examples:
+        xsem_cram_example.c:
+        - xsem_gic_setup.c
+        - xsem_gic_setup.h
+        - xsem_ipi.c
+        - xsem_ipi.h
+        xsem_npi_example.c:
+        - xsem_gic_setup.c
+        - xsem_gic_setup.h
+        - xsem_ipi.c
+        - xsem_ipi.h
+    xiltimer:
+      description: Xiltimer library provides generic timer interface for the timer IP's.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xiltimer_v2_4
+      examples: {}
+    xiltpm:
+      description: Xilinx TPM Library provides interface to external TPM module.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xiltpm_v1_2
+      examples:
+        xiltpm_example.c: []
+  freertos:
+    lwip220:
+      description: lwip220 library lwIP (light weight IP) is an open source TCP/IP stack configured for AMD hard and soft Ethernet MACs.
+      depends_libs: []
+      path:
+      - C:\GIT\vek_385_eth\build\local_embeddedsw\sw_services\lwip220_v1_4
+      examples:
+        lwip_example_igmp_main.c:
+        - lwip_example_igmp_app.c
+        - lwip_example_igmp_app.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        lwip_example_tftpclient_main.c:
+        - lwip_example_tftp_client.c
+        - lwip_example_tftpclient_common.h
+        - lwip_example_tftp_platform_fs.c
+        - lwip_example_tftp_platform_fs.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        lwip_example_tftpserver_main.c:
+        - lwip_example_tftp_server.c
+        - lwip_example_tftpserver_common.h
+        - lwip_example_tftp_platform_fs.c
+        - lwip_example_tftp_platform_fs.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        lwip_example_ws_main.c:
+        - lwip_example_webserver.c
+        - lwip_example_webserver.h
+        - lwip_example_web_utils.c
+        - lwip_example_ws_http_response.c
+        - lwip_example_ws_platform_fs.c
+        - lwip_example_tftp_platform_fs.h
+        - lwip_example_platform.c
+        - lwip_example_platform.h
+        - lwip_example_platform_config.h
+        - lwip_example_platform_mb.c
+        - lwip_example_platform_zynq.c
+        - lwip_example_platform_zynqmp.c
+        - lwip_example_i2c_access.c
+        - lwip_example_iic_phyreset.c
+        - lwip_example_sfp.c
+        - lwip_example_si5324.c
+        freertos_lwip_example_igmp_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_igmp_app.c
+        - freertos_lwip_example_igmp_app.h
+        freertos_lwip_example_tftpclient_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_tftp_platform_fs.c
+        - freertos_lwip_example_tftp_platform_fs.h
+        - freertos_lwip_example_tftp_client.c
+        - freertos_lwip_example_tftpclient_common.h
+        freertos_lwip_example_tftpserver_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_tftp_platform_fs.c
+        - freertos_lwip_example_tftp_platform_fs.h
+        - freertos_lwip_example_tftp_server.c
+        - freertos_lwip_example_tftpserver_common.h
+        freertos_lwip_example_ws_main.c:
+        - lwip_example_iic_phyreset.c
+        - lwip_example_platform_config.h
+        - freertos_lwip_example_ws_platform_fs.c
+        - freertos_lwip_example_web_utils.c
+        - freertos_lwip_example_ws_http_response.c
+        - freertos_lwip_example_webserver.c
+        - freertos_lwip_example_webserver.h
+    xilffs:
+      description: Generic Fat File System Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilffs_v5_6
+      examples:
+        xilffs_polled_example.c: []
+        xilffs_polled_ufs_example.c: []
+    xilfpga:
+      description: XilFPGA library provides an interface to the Linux or bare-metal users for configuring the PL over PCAP from PS.
+      depends_libs:
+      - xilsecure
+      - xilmailbox
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilfpga_v6_10
+      examples:
+        xfpga_partialbitstream_load_example.c: []
+    xilloader:
+      description: Xilinx Versal Platform Loader Library.
+      depends_libs:
+      - xilplmi
+      - xilsecure
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilloader_v2_4
+      examples:
+        xilloader_image_store_pdi_client_example.c: []
+        xilloader_add_pdi_to_image_store_client_example.c: []
+        xilloader_remove_pdi_from_image_store_client_example.c: []
+        xilloader_extract_metaheader_client_example.c: []
+        xilloader_get_atf_handoff_params_client_example.c: []
+        xilloader_get_image_info_client_example.c: []
+        xilloader_get_image_info_list_client_example.c: []
+        xilloader_load_image_client_example.c: []
+        xilloader_load_pdi_client_example.c: []
+        xilloader_update_multiboot_client_example.c: []
+        xilloader_cfi_selective_readback_example.c: []
+        xilloader_configure_jtag_status_client_example.c: []
+        xilloader_read_ddr_crypto_perf_counters_client_example.c: []
+        xilloader_validate_pdi_auth_example.c: []
+        xilloader_get_opt_data_example.c: []
+    xilmailbox:
+      description: Xilinx IPI Mailbox Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilmailbox_v1_13
+      examples:
+        xilmailbox_example.c: []
+    xilocp:
+      description: Xilinx Open Compute Platform(OCP) support Library. Supported for Versal Net, Versal_2VE_2VM.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilocp_v1_7
+      examples:
+        xilocp_client_pcr_example.c: []
+    xilplmi:
+      description: Xilinx Versal Platform Loader and Manager Interface Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilplmi_v2_4
+      examples:
+        xplmi_event_logging_client_example.c: []
+        xplmi_get_board_client_example.c: []
+        xplmi_get_device_id_client_example.c: []
+        xplmi_tamper_trigger_client_example.c: []
+        xplmi_glitch_detector_example.c: []
+        xplmi_usermodule_example.c: []
+        xilplmi_in_place_plm_update_client_example.c: []
+        xilplmi_in_place_asu_update_client_example.c: []
+    xilsecure:
+      description: Xilinx Secure Library provides interface to AES, RSA and SHA hardware engines on ZynqMP Soc and Versal.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilsecure_v5_7
+      examples:
+        xilsecure_versal_aes_client_example.c: []
+        xilsecure_versal_ecdsa_client_example.c: []
+        xilsecure_versal_net_trng_client_example.c: []
+        xilsecure_versal_net_ecdh_client_example.c: []
+        xilsecure_versal_rsa_client_example.c: []
+        xilsecure_versal_2ve_2vm_sha_client_example.c: []
+    xilsem:
+      description: Xilinx Versal Soft Error Mitigation Library.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xilsem_v1_13
+      examples:
+        xsem_cram_example.c:
+        - xsem_gic_setup.c
+        - xsem_gic_setup.h
+        - xsem_ipi.c
+        - xsem_ipi.h
+        xsem_npi_example.c:
+        - xsem_gic_setup.c
+        - xsem_gic_setup.h
+        - xsem_ipi.c
+        - xsem_ipi.h
+    xiltimer:
+      description: Xiltimer library provides generic timer interface for the timer IP's.
+      depends_libs: []
+      path:
+      - C:\AMDDesignTools\2026.1\Vitis\data\embeddedsw\lib\sw_services\xiltimer_v2_4
+      examples: {}

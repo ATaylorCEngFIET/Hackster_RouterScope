@@ -1,0 +1,18 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "comment_0":"\t \t ======================= >>>>>>>>> An Example Versal Embedded Common Platform <<<<<<<<< =======================
+	\t Note:
+	\t --> Board preset applied to PS_WIZARD and memory controller",
+   "commentid":"comment_0|",
+   "font_comment_0":"14",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:10.0 TLS
+	#  -string -flagsOSRD
+	preplace cgraphic comment_0 place right -1750 -200 textcolor 4 linecolor 3
+	",
+   "linktoobj_comment_0":"",
+   "linktotype_comment_0":"bd_design"
+}
+
+{
+   "/comment0":"comment_0"
+}

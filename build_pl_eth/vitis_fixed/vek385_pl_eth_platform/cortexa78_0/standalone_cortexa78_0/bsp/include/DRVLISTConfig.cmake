@@ -1,0 +1,1 @@
+set(DRIVER_LIST axidma;axiethernet;bram;canfd;cframe;cfupmc;clk_wiz;common;coresightps_dcc;csudma;dcsub;emacps;gpiops;iicps;intc;ipipsu;mmidp;ospipsv;rtcpsu;scugic;sysmonpsv;trngpsx;ttcps;uartpsv;ufspsxc;usbpsu;video_common;xdmapcie;zdma)

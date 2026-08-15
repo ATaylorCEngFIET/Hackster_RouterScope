@@ -1,0 +1,28 @@
+create libxil.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/zdma/src/libzdma.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/xdmapcie/src/libxdmapcie.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/libvideo_common.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/usbpsu/src/libusbpsu.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ufspsxc/src/libufspsxc.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartpsv/src/libuartpsv.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/trngpsx/src/libtrngpsx.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsv/src/libsysmonpsv.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/libscugic.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/rtcpsu/src/librtcpsu.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ospipsv/src/libospipsv.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/mmidp/src/libmmidp.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ipipsu/src/libipipsu.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src/libiicps.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/libgpiops.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/libemacps.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/dcsub/src/libdcsub.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/csudma/src/libcsudma.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/libcoresightps_dcc.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clk_wiz/src/libclk_wiz.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/cfupmc/src/libcfupmc.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/cframe/src/libcframe.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/canfd/src/libcanfd.a
+addlib C:/GIT/vek_385_eth/build/vitis/vek385_router_platform/cortexa78_0/standalone_cortexa78_0/bsp/libsrc/build_configs/gen_bsp/libsrc/bram/src/libbram.a
+save
+end
